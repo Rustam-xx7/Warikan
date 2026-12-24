@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "tertiary-fixed-dim": "#ffb4aa", "text-primary": "#ffffff", "outline": "#8e937a", "on-primary-container": "#526c00", "on-background": "#e0e3de", "on-secondary-container": "#b1bbaf", "surface-dim": "#101411", "secondary-fixed-dim": "#bfc9bd", "surface": "#101411", "canvas-elevated": "#111712", "inverse-on-surface": "#2d312e", "surface-container": "#1c211d", "accent-lime-glow": "rgba(190, 242, 38, 0.28)", "text-secondary": "#9cb09b", "tertiary": "#fffcff", "primary-container": "#bef226", "on-surface": "#e0e3de", "inverse-primary": "#4e6700", "surface-container-low": "#181d19", "primary-fixed": "#c0f429", "error-container": "#93000a", "background": "#101411", "on-primary-fixed": "#151f00", "accent-lime-bright": "#d5f95d", "on-primary-fixed-variant": "#3a4d00", "surface-container-high": "#272b27", "canvas-dark": "#0c100d", "on-surface-variant": "#c4c9ae", "surface-bright": "#363a36", "tertiary-container": "#ffd7d2", "inverse-surface": "#e0e3de", "credit-mint": "#34d399", "tertiary-fixed": "#ffdad5", "surface-card-high": "#1d261e", "on-secondary-fixed": "#151e16", "on-tertiary-container": "#ad3d33", "on-tertiary": "#660707", "card-border-active": "rgba(190, 242, 38, 0.35)", "secondary-container": "#424b42", "primary-fixed-dim": "#a6d700", "on-error": "#690005", "surface-container-highest": "#323632", "surface-tint": "#a6d700", "debt-coral": "#ff7a6c", "surface-variant": "#323632", "text-muted": "#607361", "secondary-fixed": "#dbe5d9", "on-tertiary-fixed": "#410001", "on-secondary-fixed-variant": "#404940", "surface-card-highest": "#243126", "error": "#ffb4ab", "on-primary": "#273500", "surface-container-lowest": "#0b0f0c", "surface-card": "#171f18", "secondary": "#bfc9bd", "primary": "#fcffe8", "on-secondary": "#29332a", "outline-variant": "#444934", "debt-coral-bg": "rgba(255, 122, 108, 0.12)", "card-border": "rgba(255, 255, 255, 0.08)", "on-tertiary-fixed-variant": "#86211b", "on-error-container": "#ffdad6" }, "borderRadius": { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, "spacing": { "gutter": "1rem", "margin": "1.25rem", "space-xs": "0.25rem", "space-md": "1rem", "space-lg": "1.25rem", "space-sm": "0.5rem", "space-xl": "1.75rem" }, "fontFamily": { "display-hero": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "currency-md": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "currency-large": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"] }, "fontSize": { "display-hero": ["42px", { "lineHeight": "50px", "letterSpacing": "-0.03em", "fontWeight": "800" }], "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }], "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "currency-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }], "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }], "currency-large": ["34px", { "lineHeight": "42px", "letterSpacing": "-0.03em", "fontWeight": "800" }], "label-lg": ["14px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "700" }] } } } };</script><style>@layer base{html,body{width:100%;margin:0;padding:0;min-height:100%;background-color:#101411;color:#e0e3de;-webkit-font-smoothing:antialiased;}body{overscroll-behavior-y:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+
+    /* Staggered entrance cascade animations */
+    @keyframes fadeInUpCascade {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .cascade-item {
+      opacity: 0;
+      animation: fadeInUpCascade 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.05s; }
+    .delay-2 { animation-delay: 0.12s; }
+    .delay-3 { animation-delay: 0.19s; }
+    .delay-4 { animation-delay: 0.26s; }
+    .delay-5 { animation-delay: 0.33s; }
+    .delay-6 { animation-delay: 0.40s; }
+    .delay-7 { animation-delay: 0.47s; }
+    .delay-8 { animation-delay: 0.54s; }
+
+    /* Spring physics for split pill & avatar options */
+    .spring-tactile {
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Ambient breathing glow on primary CTA */
+    @keyframes pulseGlowRing {
+      0%, 100% {
+        box-shadow: 0 8px 24px rgba(190, 242, 38, 0.3), 0 0 0 0 rgba(190, 242, 38, 0.35);
+      }
+      50% {
+        box-shadow: 0 12px 32px rgba(190, 242, 38, 0.45), 0 0 0 8px rgba(190, 242, 38, 0);
+      }
+    }
+    .pulse-glow-btn {
+      animation: pulseGlowRing 3s infinite ease-in-out;
+    }
+
+    /* Roommate item enter and leave animations */
+    @keyframes slideInChip {
+      from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .roommate-enter {
+      animation: slideInChip 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .roommate-removing {
+      opacity: 0 !important;
+      transform: scale(0.9) !important;
+      max-height: 0 !important;
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      overflow: hidden;
+      transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    }
+
+    /* Reduced motion adjustments */
+    @media (prefers-reduced-motion: reduce) {
+      .cascade-item {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .pulse-glow-btn {
+        animation: none !important;
+      }
+      .spring-tactile, .roommate-chip {
+        transition: none !important;
+      }
+    }
+  </style>
+</head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.04)] cascade-item delay-1"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="Go back" class="w-11 h-11 rounded-full bg-surface-card flex items-center justify-center text-text-primary active:scale-95 transition-transform" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[20px]">chevron_left</span></button><h1 class="font-headline-sm text-headline-sm text-text-primary tracking-tight">Create Room (Dark)</h1></div><div class="flex items-center gap-space-xs"><button aria-label="Room information" class="w-11 h-11 rounded-full bg-surface-card flex items-center justify-center text-text-secondary active:scale-95 transition-transform" type="button"><span class="material-symbols-outlined text-[20px]">info</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 bg-surface pb-safe"><div class="flex flex-col w-full pb-32">
+<!-- Interactive Form Container -->
+<div class="px-margin flex flex-col gap-space-lg pt-space-md">
+<!-- Step Indicator Progress Bar -->
+<div class="flex flex-col gap-space-xs cascade-item delay-2">
+<div class="flex items-center justify-between text-text-secondary font-label-md text-label-md">
+<span class="tracking-wide uppercase font-headline-sm text-[11px] text-primary-fixed">Step 1 of 2</span>
+<span class="text-text-muted">Apartment Details</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden shadow-inner">
+<div class="h-full bg-primary-container rounded-full w-1/2 shadow-[0_0_12px_rgba(190,242,38,0.4)] transition-all duration-500"></div>
+</div>
+</div>
+<!-- Apartment / Nest Name Section -->
+<div class="flex flex-col gap-space-xs cascade-item delay-3">
+<label class="font-label-lg text-label-lg text-text-primary flex items-center justify-between">
+<span>Apartment / Nest Name</span>
+<span class="text-text-muted font-body-md text-[12px]">Visible to all flatmates</span>
+</label>
+<div class="relative flex items-center bg-canvas-dark rounded-DEFAULT border border-card-border shadow-[inset_0_2px_4px_rgba(0,0,0,0.6)] focus-within:border-card-border-active focus-within:shadow-[0_0_0_2px_rgba(190,242,38,0.35)] transition-all">
+<div class="pl-space-md flex items-center pointer-events-none text-text-secondary">
+<span class="material-symbols-outlined text-[22px]">roofing</span>
+</div>
+<input class="w-full bg-transparent py-3.5 px-space-sm text-text-primary font-body-lg text-body-lg placeholder:text-text-muted focus:outline-none" id="nest-name-input" placeholder="e.g. Green Valley Penthouse" type="text" value="Sunnyvale Apt #402"/>
+<button aria-label="Clear apartment name" class="pr-space-md text-text-muted hover:text-text-primary active:scale-90 transition-transform" id="clear-nest-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">cancel</span>
+</button>
+</div>
+</div>
+<!-- Apartment Emoji & Vibe Selector -->
+<div class="flex flex-col gap-space-xs cascade-item delay-4">
+<span class="font-label-lg text-label-lg text-text-primary">Nest Icon &amp; Vibe</span>
+<div class="grid grid-cols-5 gap-space-xs" id="avatar-selector">
+<button aria-label="House Vibe" class="avatar-option flex flex-col items-center justify-center h-14 rounded-DEFAULT bg-primary-container text-on-primary-container border-2 border-primary-container shadow-[0_0_16px_rgba(190,242,38,0.35)] scale-[1.08] spring-tactile active:scale-95" data-selected="true" type="button">
+<span class="text-2xl transition-transform hover:scale-110">🏡</span>
+</button>
+<button aria-label="Modern Flat Vibe" class="avatar-option flex flex-col items-center justify-center h-14 rounded-DEFAULT bg-surface-card hover:bg-surface-card-high text-text-secondary border-2 border-transparent shadow-sm spring-tactile active:scale-95" data-selected="false" type="button">
+<span class="text-2xl transition-transform hover:scale-110">🏢</span>
+</button>
+<button aria-label="Cozy Loft Vibe" class="avatar-option flex flex-col items-center justify-center h-14 rounded-DEFAULT bg-surface-card hover:bg-surface-card-high text-text-secondary border-2 border-transparent shadow-sm spring-tactile active:scale-95" data-selected="false" type="button">
+<span class="text-2xl transition-transform hover:scale-110">🛋️</span>
+</button>
+<button aria-label="Beach and Palm Vibe" class="avatar-option flex flex-col items-center justify-center h-14 rounded-DEFAULT bg-surface-card hover:bg-surface-card-high text-text-secondary border-2 border-transparent shadow-sm spring-tactile active:scale-95" data-selected="false" type="button">
+<span class="text-2xl transition-transform hover:scale-110">🌴</span>
+</button>
+<button aria-label="High-rise Vibe" class="avatar-option flex flex-col items-center justify-center h-14 rounded-DEFAULT bg-surface-card hover:bg-surface-card-high text-text-secondary border-2 border-transparent shadow-sm spring-tactile active:scale-95" data-selected="false" type="button">
+<span class="text-2xl transition-transform hover:scale-110">🏙️</span>
+</button>
+</div>
+</div>
+<!-- Currency & Default Billing Cycle Section -->
+<div class="flex flex-col gap-space-xs cascade-item delay-5">
+<span class="font-label-lg text-label-lg text-text-primary">Currency &amp; Household Cycle</span>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm relative">
+<!-- Currency Dropdown Pill -->
+<button aria-expanded="false" aria-haspopup="listbox" class="flex items-center justify-between p-3.5 rounded-DEFAULT bg-surface-card hover:bg-surface-card-high border border-card-border hover:border-card-border-active shadow-[0_4px_12px_rgba(0,0,0,0.3)] text-left transition-all active:scale-[0.98]" id="currency-selector-btn" type="button">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="w-7 h-7 rounded-full bg-surface-container flex items-center justify-center text-primary-fixed font-headline-sm text-sm" id="active-currency-symbol">₹</span>
+<div class="flex flex-col truncate">
+<span class="font-headline-sm text-headline-sm text-text-primary truncate" id="active-currency-code">INR (₹)</span>
+<span class="font-label-sm text-label-sm text-text-muted truncate" id="active-currency-name">Indian Rupee</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-text-secondary text-[20px] transition-transform duration-200" id="currency-chevron">expand_more</span>
+</button>
+<!-- Currency Picker Drawer / Menu Popover -->
+<div class="hidden absolute top-full left-0 w-full sm:w-64 mt-2 p-2 bg-surface-card-high border border-card-border-active rounded-DEFAULT shadow-[0_12px_32px_rgba(0,0,0,0.6)] z-30 flex-col gap-1 backdrop-blur-xl animate-fade-in" id="currency-dropdown">
+<button class="currency-choice w-full flex items-center justify-between px-3 py-2.5 rounded-md hover:bg-surface-card-highest transition-colors text-left" data-code="INR (₹)" data-name="Indian Rupee" data-sym="₹" type="button">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center text-primary-fixed text-xs font-bold">₹</span>
+<span class="text-sm font-semibold text-text-primary">INR - Indian Rupee</span>
+</div>
+<span class="material-symbols-outlined text-primary-container text-base active-check">check</span>
+</button>
+<button class="currency-choice w-full flex items-center justify-between px-3 py-2.5 rounded-md hover:bg-surface-card-highest transition-colors text-left" data-code="USD ($)" data-name="US Dollar" data-sym="$" type="button">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center text-text-secondary text-xs font-bold">$</span>
+<span class="text-sm font-medium text-text-primary">USD - US Dollar</span>
+</div>
+<span class="material-symbols-outlined text-primary-container text-base active-check hidden">check</span>
+</button>
+<button class="currency-choice w-full flex items-center justify-between px-3 py-2.5 rounded-md hover:bg-surface-card-highest transition-colors text-left" data-code="EUR (€)" data-name="Euro" data-sym="€" type="button">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center text-text-secondary text-xs font-bold">€</span>
+<span class="text-sm font-medium text-text-primary">EUR - Euro</span>
+</div>
+<span class="material-symbols-outlined text-primary-container text-base active-check hidden">check</span>
+</button>
+<button class="currency-choice w-full flex items-center justify-between px-3 py-2.5 rounded-md hover:bg-surface-card-highest transition-colors text-left" data-code="GBP (£)" data-name="British Pound" data-sym="£" type="button">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center text-text-secondary text-xs font-bold">£</span>
+<span class="text-sm font-medium text-text-primary">GBP - British Pound</span>
+</div>
+<span class="material-symbols-outlined text-primary-container text-base active-check hidden">check</span>
+</button>
+</div>
+<!-- Billing Schedule Pill (Interactive Cycle Toggle) -->
+<button class="flex items-center justify-between p-3.5 rounded-DEFAULT bg-surface-card hover:bg-surface-card-high border border-card-border shadow-[0_4px_12px_rgba(0,0,0,0.3)] text-left transition-all active:scale-[0.98]" id="billing-cycle-btn" title="Tap to switch cycle frequency" type="button">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="w-7 h-7 rounded-full bg-surface-container flex items-center justify-center text-credit-mint">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+</span>
+<div class="flex flex-col truncate">
+<span class="font-headline-sm text-headline-sm text-text-primary truncate" id="cycle-title">Monthly Cycle</span>
+<span class="font-label-sm text-label-sm text-text-muted truncate" id="cycle-desc">1st of every month</span>
+</div>
+</div>
+<div class="flex items-center gap-1 text-text-secondary">
+<span class="text-[11px] font-label-md px-1.5 py-0.5 rounded bg-surface-card-highest text-primary-fixed">Tap to switch</span>
+<span class="material-symbols-outlined text-[18px] text-primary-fixed">sync</span>
+</div>
+</button>
+</div>
+</div>
+<!-- Add Flatmates Section -->
+<div class="flex flex-col gap-space-sm mt-space-xs cascade-item delay-6">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Who are your flatmates?</h2>
+<p class="font-body-md text-body-md text-text-muted">Split bills smoothly from day one</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-primary-fixed border border-card-border font-label-sm text-label-sm uppercase tracking-wider transition-all duration-300" id="roommate-badge">
+<span id="roommate-count">4</span> Members
+</span>
+</div>
+<!-- Pre-filled Self Card -->
+<div class="flex items-center justify-between p-3.5 rounded-DEFAULT bg-surface-card border border-card-border shadow-[0_8px_16px_rgba(0,0,0,0.4)]">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="relative">
+<div class="w-11 h-11 rounded-full bg-surface-card-highest flex items-center justify-center text-text-primary font-headline-sm">
+              AM
+            </div>
+<div class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">shield_with_heart</span>
+</div>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm text-text-primary truncate">Alex Morgan</span>
+<span class="px-1.5 py-0.5 rounded bg-primary-container/20 text-accent-lime-bright font-label-sm text-[10px]">YOU</span>
+</div>
+<span class="font-body-md text-[12px] text-text-secondary">Primary Organizer • Host</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary-fixed text-[20px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<!-- Flatmate Add Input Group -->
+<form class="flex gap-space-xs" id="add-roommate-form">
+<div class="relative flex-1 flex items-center bg-canvas-dark rounded-DEFAULT border border-card-border shadow-[inset_0_2px_4px_rgba(0,0,0,0.6)] focus-within:border-card-border-active focus-within:shadow-[0_0_0_2px_rgba(190,242,38,0.35)] transition-all">
+<div class="pl-space-md flex items-center pointer-events-none text-text-secondary">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+</div>
+<input class="w-full bg-transparent py-3 px-space-sm text-text-primary font-body-md text-body-md placeholder:text-text-muted focus:outline-none" id="roommate-input" placeholder="Flatmate's name or phone (+91...)" type="text"/>
+</div>
+<button class="px-5 rounded-DEFAULT bg-primary-container text-on-primary-container font-label-lg text-label-lg flex items-center gap-1 shadow-[0_4px_14px_rgba(190,242,38,0.25)] hover:bg-accent-lime-bright active:scale-95 transition-all" type="submit">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Add</span>
+</button>
+</form>
+<!-- Roommates List -->
+<div class="flex flex-col gap-space-xs" id="roommates-container">
+<!-- Flatmate Item: Rahul -->
+<div class="roommate-chip flex items-center justify-between p-3 rounded-DEFAULT bg-surface-card hover:bg-surface-card-high border border-card-border transition-all duration-300">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-headline-sm text-xs">
+              RS
+            </div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-text-primary text-[14px] truncate">Rahul Sharma</span>
+<span class="font-body-md text-body-md text-[12px] text-text-muted truncate">+91 98765 43210</span>
+</div>
+</div>
+<button aria-label="Remove Rahul Sharma" class="remove-roommate-btn w-8 h-8 rounded-full flex items-center justify-center text-text-muted hover:text-debt-coral hover:bg-debt-coral-bg active:scale-90 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Flatmate Item: Priya -->
+<div class="roommate-chip flex items-center justify-between p-3 rounded-DEFAULT bg-surface-card hover:bg-surface-card-high border border-card-border transition-all duration-300">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-full bg-surface-card-highest text-credit-mint flex items-center justify-center font-headline-sm text-xs">
+              PP
+            </div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-text-primary text-[14px] truncate">Priya Patel</span>
+<span class="font-body-md text-body-md text-[12px] text-text-muted truncate">+91 98123 45678</span>
+</div>
+</div>
+<button aria-label="Remove Priya Patel" class="remove-roommate-btn w-8 h-8 rounded-full flex items-center justify-center text-text-muted hover:text-debt-coral hover:bg-debt-coral-bg active:scale-90 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Flatmate Item: Vikram -->
+<div class="roommate-chip flex items-center justify-between p-3 rounded-DEFAULT bg-surface-card hover:bg-surface-card-high border border-card-border transition-all duration-300">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded-full bg-secondary-container text-text-secondary flex items-center justify-center font-headline-sm text-xs">
+              VR
+            </div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-text-primary text-[14px] truncate">Vikram Rao</span>
+<span class="font-body-md text-body-md text-[12px] text-text-muted truncate">+91 98234 56789</span>
+</div>
+</div>
+<button aria-label="Remove Vikram Rao" class="remove-roommate-btn w-8 h-8 rounded-full flex items-center justify-center text-text-muted hover:text-debt-coral hover:bg-debt-coral-bg active:scale-90 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Default Split Strategy -->
+<div class="flex flex-col gap-space-xs mt-space-xs cascade-item delay-7">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-text-primary">Default Expense Split Mode</span>
+<span class="text-text-muted font-body-md text-[12px]" id="split-mode-caption">Equal 25% each</span>
+</div>
+<div class="grid grid-cols-3 gap-space-xs p-1 bg-canvas-dark rounded-DEFAULT border border-card-border" id="split-preset-selector">
+<button class="split-preset-btn p-3 rounded-md bg-primary-container text-on-primary-container font-label-md text-label-md flex flex-col items-center justify-center text-center gap-1 shadow-[0_4px_12px_rgba(190,242,38,0.25)] spring-tactile active:scale-95" data-active="true" data-split="equal" type="button">
+<span class="material-symbols-outlined text-[20px]">balance</span>
+<span>Equal Split</span>
+</button>
+<button class="split-preset-btn p-3 rounded-md bg-transparent text-text-secondary hover:text-text-primary font-label-md text-label-md flex flex-col items-center justify-center text-center gap-1 spring-tactile active:scale-95" data-active="false" data-split="room" type="button">
+<span class="material-symbols-outlined text-[20px]">square_foot</span>
+<span>Room Size</span>
+</button>
+<button class="split-preset-btn p-3 rounded-md bg-transparent text-text-secondary hover:text-text-primary font-label-md text-label-md flex flex-col items-center justify-center text-center gap-1 spring-tactile active:scale-95" data-active="false" data-split="custom" type="button">
+<span class="material-symbols-outlined text-[20px]">pie_chart</span>
+<span>Custom %</span>
+</button>
+</div>
+</div>
+<!-- Micro-Perk Visual Banner -->
+<div class="p-4 rounded-DEFAULT bg-canvas-elevated border border-card-border flex items-center gap-3 cascade-item delay-8">
+<div class="w-10 h-10 rounded-full bg-surface-card-high flex items-center justify-center text-primary-fixed shrink-0">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-text-primary text-[13px]">Fair-Share Ledger Activated</span>
+<span class="font-body-md text-[12px] text-text-muted">Invite links include single-tap UPI and WhatsApp verification for all invited flatmates.</span>
+</div>
+</div>
+</div>
+<!-- Animated Success Toast Notification -->
+<div class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 scale-90 transition-all duration-300 w-[90%] max-w-sm" id="toast-notification">
+<div class="bg-surface-card-highest border border-primary-container/40 p-4 rounded-xl shadow-[0_16px_36px_rgba(0,0,0,0.8)] flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">check_circle</span>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-text-primary">Nest Created Successfully!</span>
+<span class="text-xs text-primary-fixed font-mono font-medium">Invite Code: SN-402</span>
+</div>
+</div>
+</div>
+<!-- Sticky Bottom Navigation Pill Button Container -->
+<div class="fixed bottom-0 left-0 right-0 p-space-margin bg-gradient-to-t from-surface via-surface/90 to-transparent z-40 pointer-events-none pb-safe cascade-item delay-8">
+<div class="max-w-md mx-auto pointer-events-auto">
+<button class="pulse-glow-btn w-full py-4 px-6 rounded-full bg-primary-container text-on-primary-container font-label-lg text-label-lg flex items-center justify-center gap-2 hover:bg-accent-lime-bright active:scale-95 transition-all" id="submit-room-btn" type="button">
+<span id="cta-btn-text">Create Nest &amp; Get Invite Code</span>
+<span class="material-symbols-outlined text-[20px]" id="cta-btn-icon">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+  // 1. Clear Apartment Name Input
+  const clearNestBtn = document.getElementById('clear-nest-btn');
+  const nestNameInput = document.getElementById('nest-name-input');
+  if (clearNestBtn && nestNameInput) {
+    clearNestBtn.addEventListener('click', () => {
+      nestNameInput.value = '';
+      nestNameInput.focus();
+    });
+  }
+
+  // 2. Nest Icon & Vibe Selector with spring physics & glowing selection
+  const avatarButtons = document.querySelectorAll('.avatar-option');
+  avatarButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      avatarButtons.forEach(b => {
+        b.className = 'avatar-option flex flex-col items-center justify-center h-14 rounded-DEFAULT bg-surface-card hover:bg-surface-card-high text-text-secondary border-2 border-transparent shadow-sm spring-tactile active:scale-95';
+        b.setAttribute('data-selected', 'false');
+      });
+      btn.className = 'avatar-option flex flex-col items-center justify-center h-14 rounded-DEFAULT bg-primary-container text-on-primary-container border-2 border-primary-container shadow-[0_0_16px_rgba(190,242,38,0.35)] scale-[1.08] spring-tactile active:scale-95';
+      btn.setAttribute('data-selected', 'true');
+    });
+  });
+
+  // 3. Currency Dropdown Drawer & Billing Schedule Toggle
+  const currencyBtn = document.getElementById('currency-selector-btn');
+  const currencyDropdown = document.getElementById('currency-dropdown');
+  const currencyChevron = document.getElementById('currency-chevron');
+  const activeCurrencySymbol = document.getElementById('active-currency-symbol');
+  const activeCurrencyCode = document.getElementById('active-currency-code');
+  const activeCurrencyName = document.getElementById('active-currency-name');
+
+  if (currencyBtn && currencyDropdown) {
+    currencyBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isExpanded = currencyDropdown.classList.contains('hidden');
+      if (isExpanded) {
+        currencyDropdown.classList.remove('hidden');
+        currencyDropdown.classList.add('flex');
+        currencyChevron.style.transform = 'rotate(180deg)';
+        currencyBtn.setAttribute('aria-expanded', 'true');
+      } else {
+        currencyDropdown.classList.add('hidden');
+        currencyDropdown.classList.remove('flex');
+        currencyChevron.style.transform = 'rotate(0deg)';
+        currencyBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.querySelectorAll('.currency-choice').forEach(choice => {
+      choice.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const code = choice.getAttribute('data-code');
+        const sym = choice.getAttribute('data-sym');
+        const name = choice.getAttribute('data-name');
+
+        activeCurrencySymbol.textContent = sym;
+        activeCurrencyCode.textContent = code;
+        activeCurrencyName.textContent = name;
+
+        // Toggle active checkmarks
+        document.querySelectorAll('.currency-choice .active-check').forEach(ck => ck.classList.add('hidden'));
+        const myCheck = choice.querySelector('.active-check');
+        if (myCheck) myCheck.classList.remove('hidden');
+
+        currencyDropdown.classList.add('hidden');
+        currencyDropdown.classList.remove('flex');
+        currencyChevron.style.transform = 'rotate(0deg)';
+        currencyBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!currencyDropdown.contains(e.target) && !currencyBtn.contains(e.target)) {
+        currencyDropdown.classList.add('hidden');
+        currencyDropdown.classList.remove('flex');
+        currencyChevron.style.transform = 'rotate(0deg)';
+        currencyBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  // Tactile Billing Schedule Cycle Cycling
+  const billingCycleBtn = document.getElementById('billing-cycle-btn');
+  const cycleTitle = document.getElementById('cycle-title');
+  const cycleDesc = document.getElementById('cycle-desc');
+  const cyclePresets = [
+    { title: 'Monthly Cycle', desc: '1st of every month' },
+    { title: 'Mid-Month Cycle', desc: '15th of every month' },
+    { title: 'Bi-Weekly Cycle', desc: 'Every alternating Friday' }
+  ];
+  let currentCycleIdx = 0;
+
+  if (billingCycleBtn) {
+    billingCycleBtn.addEventListener('click', () => {
+      currentCycleIdx = (currentCycleIdx + 1) % cyclePresets.length;
+      cycleTitle.textContent = cyclePresets[currentCycleIdx].title;
+      cycleDesc.textContent = cyclePresets[currentCycleIdx].desc;
+      
+      // Visual feedback pulse
+      billingCycleBtn.classList.add('border-primary-container');
+      setTimeout(() => {
+        billingCycleBtn.classList.remove('border-primary-container');
+      }, 300);
+    });
+  }
+
+  // 4. Roommate Add / Remove functionality with real-time badge count update
+  const addForm = document.getElementById('add-roommate-form');
+  const roommateInput = document.getElementById('roommate-input');
+  const roommatesContainer = document.getElementById('roommates-container');
+  const countDisplay = document.getElementById('roommate-count');
+  const splitCaption = document.getElementById('split-mode-caption');
+
+  function updateCount() {
+    if (countDisplay && roommatesContainer) {
+      const activeChips = roommatesContainer.querySelectorAll('.roommate-chip:not(.roommate-removing)').length;
+      const totalChips = activeChips + 1; // +1 for self
+      countDisplay.textContent = totalChips.toString();
+      
+      const activeSplit = document.querySelector('.split-preset-btn[data-active="true"]');
+      if (activeSplit && activeSplit.getAttribute('data-split') === 'equal') {
+        const pct = Math.round(100 / totalChips);
+        if (splitCaption) splitCaption.textContent = `Equal ${pct}% each`;
+      }
+    }
+  }
+
+  function bindRemoveButtons() {
+    const removeButtons = document.querySelectorAll('.remove-roommate-btn');
+    removeButtons.forEach(btn => {
+      btn.onclick = (e) => {
+        const chip = e.currentTarget.closest('.roommate-chip');
+        if (chip && !chip.classList.contains('roommate-removing')) {
+          chip.classList.add('roommate-removing');
+          updateCount();
+          setTimeout(() => {
+            chip.remove();
+          }, 300);
+        }
+      };
+    });
+  }
+  bindRemoveButtons();
+
+  if (addForm && roommateInput && roommatesContainer) {
+    addForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = roommateInput.value.trim();
+      if (!val) return;
+
+      const initials = val.replace(/[^a-zA-Z]/g, '').slice(0, 2).toUpperCase() || 'FM';
+
+      const newChip = document.createElement('div');
+      newChip.className = 'roommate-chip roommate-enter flex items-center justify-between p-3 rounded-DEFAULT bg-surface-card hover:bg-surface-card-high border border-card-border transition-all duration-300';
+      newChip.innerHTML = `
+        <div class="flex items-center gap-space-sm min-w-0">
+          <div class="w-9 h-9 rounded-full bg-secondary-container text-text-secondary flex items-center justify-center font-headline-sm text-xs">
+            ${initials}
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-headline-sm text-headline-sm text-text-primary text-[14px] truncate">${val}</span>
+            <span class="font-body-md text-body-md text-[12px] text-text-muted truncate">Pending invite</span>
+          </div>
+        </div>
+        <button type="button" aria-label="Remove ${val}" class="remove-roommate-btn w-8 h-8 rounded-full flex items-center justify-center text-text-muted hover:text-debt-coral hover:bg-debt-coral-bg active:scale-90 transition-all">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      `;
+
+      roommatesContainer.prepend(newChip);
+      roommateInput.value = '';
+      bindRemoveButtons();
+      updateCount();
+    });
+  }
+
+  // 5. Default Split Strategy tabs with spring physics and metric preview update
+  const presetButtons = document.querySelectorAll('.split-preset-btn');
+  presetButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      presetButtons.forEach(b => {
+        b.className = 'split-preset-btn p-3 rounded-md bg-transparent text-text-secondary hover:text-text-primary font-label-md text-label-md flex flex-col items-center justify-center text-center gap-1 spring-tactile active:scale-95';
+        b.setAttribute('data-active', 'false');
+      });
+      btn.className = 'split-preset-btn p-3 rounded-md bg-primary-container text-on-primary-container font-label-md text-label-md flex flex-col items-center justify-center text-center gap-1 shadow-[0_4px_12px_rgba(190,242,38,0.25)] spring-tactile active:scale-95';
+      btn.setAttribute('data-active', 'true');
+
+      const mode = btn.getAttribute('data-split');
+      if (splitCaption) {
+        if (mode === 'equal') {
+          const totalChips = parseInt(countDisplay?.textContent || '4', 10);
+          splitCaption.textContent = `Equal ${Math.round(100 / totalChips)}% each`;
+        } else if (mode === 'room') {
+          splitCaption.textContent = 'Proportional by sq. ft & amenities';
+        } else {
+          splitCaption.textContent = 'Individual custom percentages';
+        }
+      }
+    });
+  });
+
+  // 6. Primary CTA with micro-spinner and toast alert
+  const submitBtn = document.getElementById('submit-room-btn');
+  const ctaBtnText = document.getElementById('cta-btn-text');
+  const ctaBtnIcon = document.getElementById('cta-btn-icon');
+  const toast = document.getElementById('toast-notification');
+
+  if (submitBtn) {
+    submitBtn.addEventListener('click', () => {
+      // Set to loading state
+      ctaBtnText.textContent = 'Creating Nest...';
+      ctaBtnIcon.textContent = 'progress_activity';
+      ctaBtnIcon.classList.add('animate-spin');
+      submitBtn.classList.remove('pulse-glow-btn');
+      submitBtn.disabled = true;
+
+      setTimeout(() => {
+        ctaBtnIcon.classList.remove('animate-spin');
+        ctaBtnIcon.textContent = 'check';
+        ctaBtnText.textContent = 'Nest Ready!';
+        submitBtn.classList.remove('bg-primary-container', 'text-on-primary-container');
+        submitBtn.classList.add('bg-credit-mint', 'text-surface-dim');
+
+        // Show Toast Notification
+        if (toast) {
+          toast.classList.remove('opacity-0', 'scale-90', 'pointer-events-none');
+          toast.classList.add('opacity-100', 'scale-100');
+          setTimeout(() => {
+            toast.classList.remove('opacity-100', 'scale-100');
+            toast.classList.add('opacity-0', 'scale-90', 'pointer-events-none');
+          }, 4000);
+        }
+
+        setTimeout(() => {
+          submitBtn.classList.remove('bg-credit-mint', 'text-surface-dim');
+          submitBtn.classList.add('bg-primary-container', 'text-on-primary-container', 'pulse-glow-btn');
+          ctaBtnText.textContent = 'Create Nest & Get Invite Code';
+          ctaBtnIcon.textContent = 'arrow_forward';
+          submitBtn.disabled = false;
+        }, 3200);
+      }, 900);
+    });
+  }
+</script></main></body></html>

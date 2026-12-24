@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#f7fbf4;}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary": "#5c5f5c", "secondary-fixed-dim": "#c5c7c3", "error-container": "#ffdad6", "on-error-container": "#93000a", "surface-dim": "#d7dbd5", "tertiary-container": "#ffd7d5", "surface-container-low": "#f1f5ee", "outline": "#747a62", "on-tertiary": "#ffffff", "inverse-surface": "#2d322d", "surface-tint": "#4e6700", "surface-container": "#ebefe8", "primary": "#4e6700", "on-surface-variant": "#444934", "on-error": "#ffffff", "inverse-primary": "#a6d700", "on-surface": "#181d19", "surface": "#f7fbf4", "tertiary-fixed-dim": "#ffb3b0", "on-primary": "#ffffff", "primary-fixed-dim": "#a6d700", "on-tertiary-container": "#b43438", "secondary-fixed": "#e1e3df", "surface-container-highest": "#e0e4dd", "inverse-on-surface": "#eef2eb", "on-secondary-fixed-variant": "#454745", "surface-variant": "#e0e4dd", "outline-variant": "#c4c9ae", "on-tertiary-fixed-variant": "#8c1520", "on-secondary-container": "#626562", "on-tertiary-fixed": "#410006", "on-secondary": "#ffffff", "on-secondary-fixed": "#191c1a", "primary-fixed": "#c0f429", "surface-container-high": "#e5e9e3", "surface-bright": "#f7fbf4", "primary-container": "#bef226", "on-primary-fixed": "#151f00", "tertiary-fixed": "#ffdad8", "error": "#ba1a1a", "on-primary-fixed-variant": "#3a4d00", "secondary-container": "#e1e3df", "on-background": "#181d19", "background": "#f7fbf4", "surface-container-lowest": "#ffffff", "tertiary": "#ae2f34", "on-primary-container": "#526c00" }, "borderRadius": { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, "spacing": { "space-xl": "1.75rem", "margin": "1.25rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "space-md": "1rem", "space-lg": "1.25rem", "gutter": "1rem" }, "fontFamily": { "headline-md": ["Plus Jakarta Sans"], "display-hero": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "currency-large": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "currency-medium": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"] }, "fontSize": { "headline-md": ["22px", {"lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "700"}], "display-hero": ["44px", {"lineHeight": "52px", "letterSpacing": "-0.03em", "fontWeight": "800"}], "label-lg": ["14px", {"lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "700"}], "currency-large": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.03em", "fontWeight": "800"}], "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "500"}], "body-md": ["14px", {"lineHeight": "22px", "fontWeight": "400"}], "currency-medium": ["22px", {"lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "headline-lg-mobile": ["26px", {"lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700"}], "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}], "headline-sm": ["18px", {"lineHeight": "26px", "fontWeight": "600"}] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface min-h-screen flex flex-col antialiased selection:bg-primary-container"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-10 h-10 rounded-full bg-primary-container shadow-[0px_4px_10px_rgba(190,242,38,0.35),inset_0px_2px_2px_rgba(255,255,255,0.7)] flex items-center justify-center"><span class="material-symbols-outlined text-on-primary-fixed text-[20px]">pie_chart</span></div><div class="flex flex-col"><span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">SplitNest</span><h1 class="font-headline-sm text-headline-sm text-on-surface tracking-tight leading-none">Settle Up</h1></div></div><div class="flex items-center gap-space-sm"><button aria-label="Notifications" class="w-11 h-11 rounded-full bg-surface-container-lowest shadow-[0px_6px_14px_-2px_rgba(19,22,20,0.05),inset_0px_2px_4px_rgba(255,255,255,0.9)] flex items-center justify-center text-on-surface transition-transform active:scale-95"><span class="material-symbols-outlined text-[20px]">notifications</span></button><div class="p-0.5 rounded-full bg-surface-container-lowest shadow-[0px_6px_14px_-2px_rgba(19,22,20,0.05),inset_0px_2px_4px_rgba(255,255,255,0.9)]"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrDhN6nN3XjOA6W2D1E_jZtHUpIoTPm1imOmkVMRtwl9_aYQnNIM7_MrHAx-WNPQN0HVK_T9cZOARTORs8wuH0jzAjnvZyOs9EaDmtFte8yC9vnF6VEyvzdDNDvWmQ_6Ewyi-20QdKjKIWREEIHBnrWCcqBPd92FbUimCMkRpJKyEUQVVEJnHJVPVYsGB5kiDJPCm4HNQkBT1wn6AF3BdTDnzMfbt6F0K_tBFq1nRFvXTCQoJEpfBoLOFA"/></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-28 bg-surface"><div class="flex flex-col w-full px-margin pb-6 gap-space-lg">
+<!-- Subtitle & Context (Shell already renders H1 'Settle Up') -->
+<div class="flex flex-col gap-1">
+<p class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight">Optimal clearance route</p>
+<p class="font-body-md text-body-md text-secondary">Optimal debt clearance in 3 simple transfers without awkward maths.</p>
+</div>
+<!-- Summary Pill Banner (Claymorphic Cushion) -->
+<div class="w-full bg-surface-container-lowest rounded-lg p-space-md shadow-[0px_12px_24px_-6px_rgba(19,22,20,0.06),inset_0px_2px_4px_rgba(255,255,255,0.9)] flex items-center justify-between gap-3">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-fixed flex-shrink-0 flex items-center justify-center shadow-[0px_4px_10px_rgba(190,242,38,0.4),inset_0px_2px_2px_rgba(255,255,255,0.8)]">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">3 Transfers needed</span>
+<span class="font-label-sm text-label-sm text-secondary truncate">Clears all 5 room balances completely</span>
+</div>
+</div>
+<div class="px-2.5 py-1 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm tracking-wide">
+      Save 4 splits
+    </div>
+</div>
+<!-- Interactive Route Map Ribbon -->
+<div class="w-full bg-surface-container-low rounded-lg p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Smart Path Visualizer</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">100% Simplified</span>
+</div>
+<div class="flex items-center justify-between relative px-2 pt-1 pb-2">
+<!-- Dotted Connector Track -->
+<div class="absolute left-6 right-6 top-1/2 -translate-y-1/2 h-1 bg-surface-container-highest rounded-full z-0"></div>
+<!-- Node 1: You -->
+<div class="relative z-10 flex flex-col items-center gap-1">
+<div class="w-9 h-9 rounded-full bg-inverse-surface text-surface flex items-center justify-center shadow-md shadow-inverse-surface/20">
+<span class="font-label-sm text-label-sm font-bold">YOU</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary font-bold">-₹1,450</span>
+</div>
+<!-- Arrow Indicator -->
+<div class="relative z-10 w-6 h-6 rounded-full bg-surface-container-lowest shadow-sm flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</div>
+<!-- Node 2: Rahul -->
+<div class="relative z-10 flex flex-col items-center gap-1">
+<div class="w-9 h-9 rounded-full bg-surface-container-lowest p-0.5 shadow-sm">
+<img class="w-full h-full rounded-full object-cover" data-alt="Warm natural portrait of a young Indian man named Rahul smiling in a casual modern apartment setting with natural warm sunlight and soft tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAW0L5bn58sLgJ16rwx9meA3sHjl19XxlR32PtlQJfN5x2msdcwzWQaXK1qG70GpFKkJRPvRSt58RSsfet7-PmvTPb9P7ZdzTxTiHJJkV5Cr7qv2m3oYPuqPArEUTFWCZzneUaLKJZhzYPmeS1nu8z_7oQYGmAs1Ru0tnIUE5RA-gLXHnG6aIQ-olERP7ckALpOI5uUCSMPcrTNqEem4QjLY6QA8c4fYSaBzH5riIc"/>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Rahul</span>
+</div>
+<!-- Arrow Indicator -->
+<div class="relative z-10 w-6 h-6 rounded-full bg-surface-container-lowest shadow-sm flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</div>
+<!-- Node 3: Vikram -->
+<div class="relative z-10 flex flex-col items-center gap-1">
+<div class="w-9 h-9 rounded-full bg-surface-container-lowest p-0.5 shadow-sm">
+<img class="w-full h-full rounded-full object-cover" data-alt="Close up lifestyle portrait of a happy young man with glasses Vikram enjoying coffee in a minimalist bright apartment room." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKT72waD2_CHzEd8r6Gt5YwXjE5h682CkGRTl0ZL0k7fO7FRksySkmZ_1LVdHabaevslYiJoJ6eaLeY6_E_IuWjn9GvkZKqdx9HXFVoE4csNoFvvgyRQ2u_u9uOePvcOTU6e27UxE8ZJvVn8beviaECgasnA6Ca93CfceRW7FRrbtMo3B4F26K4ZVJ6MV1jI9-JM8dvyoL7uxeXCxMSGSdFkV6hqw5NuFP9OcPSJs"/>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold">+₹3,200</span>
+</div>
+</div>
+</div>
+<!-- TRANSFER CARDS CONTAINER -->
+<div class="flex flex-col gap-space-md">
+<!-- Card 1: You Owe (Obsidian Anchor Card for High Urgency) -->
+<div class="w-full bg-inverse-surface text-inverse-on-surface rounded-lg p-space-lg shadow-[0px_16px_36px_-8px_rgba(19,22,20,0.3),inset_0px_1px_1px_rgba(255,255,255,0.15)] flex flex-col gap-space-md relative overflow-hidden">
+<!-- Glow ambient accent -->
+<div class="absolute -top-12 -right-12 w-32 h-32 bg-primary-container/20 rounded-full blur-2xl pointer-events-none"></div>
+<!-- Top bar of card -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-7 h-7 rounded-full bg-error-container text-on-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">call_made</span>
+</div>
+<span class="font-label-md text-label-md text-surface-dim uppercase tracking-wider">You Owe Flatmate</span>
+</div>
+<span class="px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-bold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-ping"></span>
+          Pending
+        </span>
+</div>
+<!-- Direction & Flow Details -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="relative">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-on-primary-fixed font-label-lg text-label-lg shadow-inner">
+              YOU
+            </div>
+<div class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-error text-on-error flex items-center justify-center">
+<span class="material-symbols-outlined text-[12px]">arrow_downward</span>
+</div>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-inverse-on-surface">You</span>
+<span class="material-symbols-outlined text-[16px] text-surface-dim">arrow_forward</span>
+<span class="font-label-lg text-label-lg text-primary-fixed">Rahul Sharma</span>
+</div>
+<span class="font-body-md text-body-md text-surface-dim">For Wi-Fi &amp; Weekend Swiggy</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest/20 p-0.5">
+<img class="w-full h-full rounded-full object-cover" data-alt="Portrait of Rahul Sharma, an Indian flatmate smiling casually indoors, studio quality lighting with subtle green and neutral background tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_tjbLnUJ8Qd2xX5YH-d5zT571_tcXLB9Nu6NKTZX3it_8z7iaRfzxYVVQ4ZVsYjW1W6uc7_ERX3w5IPIOgRnsGNAIp1AqxP4lLMumR_uhChYL7qfyOGNRLtH_nBhwogRs9rpsYTjrkTJni_RycOaDdUjod4G2C_dvra_CwHE2cnjrXBuJRerRaTXugqWrm3CudZ1o1cIinxVTDLNNBu3g7g2ydEVk-VeWszb391s"/>
+</div>
+</div>
+<!-- Large Currency Display -->
+<div class="flex items-baseline justify-between pt-1">
+<span class="font-display-hero text-display-hero text-inverse-on-surface font-extrabold tracking-tight">₹1,450</span>
+<span class="font-label-sm text-label-sm text-surface-dim">Net settle via UPI</span>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-space-sm pt-1">
+<button class="flex-1 h-12 rounded-full bg-primary-container text-on-primary-fixed font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-[0px_10px_20px_rgba(190,242,38,0.4),inset_0px_2px_2px_rgba(255,255,255,0.7)] active:scale-95 transition-all" id="pay-upi-btn">
+<span>Pay via UPI</span>
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+</button>
+<button class="h-12 px-5 rounded-full bg-surface-container-highest/20 text-inverse-on-surface font-label-md text-label-md flex items-center justify-center hover:bg-surface-container-highest/30 active:scale-95 transition-all">
+          Mark as Paid
+        </button>
+</div>
+</div>
+<!-- Card 2: Vikram Owes You (White Clay Utility Card) -->
+<div class="w-full bg-surface-container-lowest rounded-lg p-space-lg shadow-[0px_14px_28px_-6px_rgba(19,22,20,0.06),0px_4px_10px_-2px_rgba(19,22,20,0.03),inset_0px_2px_4px_rgba(255,255,255,0.9),inset_0px_-2px_4px_rgba(190,242,38,0.08)] flex flex-col gap-space-md">
+<!-- Top bar -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-7 h-7 rounded-full bg-primary-container/40 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">call_received</span>
+</div>
+<span class="font-label-md text-label-md text-secondary uppercase tracking-wider">Receivable From Flatmate</span>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container text-secondary font-label-sm text-label-sm font-semibold">
+          Awaiting Payment
+        </span>
+</div>
+<!-- Peer Flow -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full p-0.5 bg-surface-container shadow-inner">
+<img class="w-full h-full rounded-full object-cover" data-alt="Portrait of Vikram Rao, male roommate in mid twenties wearing blue collar shirt, cheerful expression, natural home office lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXZNruQKuqchgGrMfyINIxpk1_Jf1nTHlQv2rqpSMGeFo-qt96mO-RHefEQw24vKHDTWHCDmPIBXd9jADg9a3B6_9AjmZZyRHC6QJx4NMyPknj_3kg1NncuigTt4-GmQysa9dnSbANBp8x4z5nk9Yo4J65k0fCYVLQCmjzt6UiodA5D2fsdu65ihDzBUKS6HrbW4-lLEboXZc7B_gL0WPYVI7txWg4I1GX4gPZNR4"/>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-on-surface">Vikram Rao</span>
+<span class="material-symbols-outlined text-[16px] text-secondary">arrow_forward</span>
+<span class="font-label-lg text-label-lg text-primary">You</span>
+</div>
+<span class="font-body-md text-body-md text-secondary">For Groceries &amp; Housekeeping</span>
+</div>
+</div>
+<div class="w-9 h-9 rounded-full bg-surface-container-low flex items-center justify-center text-primary font-bold font-label-sm text-label-sm">
+          UPI ID
+        </div>
+</div>
+<!-- Amount -->
+<div class="flex items-baseline justify-between pt-1">
+<span class="font-currency-large text-currency-large text-primary font-extrabold tracking-tight">₹3,200</span>
+<span class="font-label-sm text-label-sm text-secondary">Due since 2 days</span>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-space-sm pt-1">
+<button class="flex-1 h-12 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md flex items-center justify-center gap-2 active:scale-95 transition-all shadow-[inset_0px_2px_3px_rgba(255,255,255,0.8),0px_4px_8px_rgba(19,22,20,0.04)]" id="nudge-btn">
+<span class="material-symbols-outlined text-[18px] text-secondary">notifications_active</span>
+<span id="nudge-text">Send Gentle Nudge</span>
+</button>
+<button class="h-12 px-5 rounded-full bg-surface-container-highest text-on-surface font-label-md text-label-md flex items-center justify-center active:scale-95 transition-all">
+          Mark Received
+        </button>
+</div>
+</div>
+<!-- Card 3: Priya to Rahul (Flatmate to Flatmate settlement) -->
+<div class="w-full bg-surface-container-lowest rounded-lg p-space-lg shadow-[0px_14px_28px_-6px_rgba(19,22,20,0.06),0px_4px_10px_-2px_rgba(19,22,20,0.03),inset_0px_2px_4px_rgba(255,255,255,0.9)] flex flex-col gap-space-md opacity-95">
+<!-- Top bar -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-7 h-7 rounded-full bg-surface-container text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">sync_alt</span>
+</div>
+<span class="font-label-md text-label-md text-secondary uppercase tracking-wider">Flatmate to Flatmate</span>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+          Paid (Awaiting Confirmation)
+        </span>
+</div>
+<!-- Peer Flow -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="flex -space-x-3 items-center">
+<div class="w-10 h-10 rounded-full p-0.5 bg-surface-container shadow-sm z-10">
+<img class="w-full h-full rounded-full object-cover" data-alt="Portrait of Priya Patel, young female flatmate with tied hair smiling warmly, bright minimalist apartment backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhGUbIES6ygzoVwp7rdhjNNVhTYOKJmYwXLfDRgKZRLH7AozwkRIqgW4INa2gNCSxztx3zVgnaAQpkZpBhdF9lYerM_2qQuiVel08SnE-eyU8qM_5v7x7hHoIbAeqN13sGPmlwY9mvQa-juP9FzM7_ivCQWJTNpnTPa0HikAD3mEhEDXVWQghcp_W3D-uMDlD35QdFJK6YKws1R3g1RbEWNnbY3hocdDnKQU-tIrI"/>
+</div>
+<div class="w-10 h-10 rounded-full p-0.5 bg-surface-container shadow-sm z-0">
+<img class="w-full h-full rounded-full object-cover" data-alt="Rahul Sharma side-profile smiling indoor portrait with modern minimal aesthetics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCN981ZyDQxXz9E72-mvGsRqAhpJaaN7tJ1pl1jF_j7X6-K61eGHk-pr0rQ_99_8ehJH5oVi6_FOYPs9LsZJAiG3wf5X_rGfK7qGrXfCGxllt92_MtKex5hdjzksjPhE-smFNOsUOXqBPKhROKu9dwst39X9HfYEnStbXEVCjR8tff1LxnTJNSpiZo0XNWVZ9JOMwumyYi5EBx1JAI4SQfg0-avjIjv6TsM5qhFLXI"/>
+</div>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-on-surface">Priya Patel</span>
+<span class="material-symbols-outlined text-[16px] text-secondary">arrow_forward</span>
+<span class="font-label-lg text-label-lg text-on-surface">Rahul Sharma</span>
+</div>
+<span class="font-body-md text-body-md text-secondary">For Electric Bill &amp; Cook Bonus</span>
+</div>
+</div>
+</div>
+<!-- Amount and Status Detail -->
+<div class="flex items-center justify-between pt-1">
+<span class="font-currency-medium text-currency-medium text-on-surface font-extrabold tracking-tight">₹2,112</span>
+<div class="flex items-center gap-1.5 text-secondary font-label-sm text-label-sm">
+<span>Sent 18 mins ago</span>
+<span class="material-symbols-outlined text-[16px] text-primary">done</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Settlement History Link -->
+<div class="w-full flex items-center justify-center pt-2">
+<button class="w-full py-3.5 px-space-md rounded-full bg-surface-container-low text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-[0px_4px_10px_rgba(19,22,20,0.03),inset_0px_2px_3px_rgba(255,255,255,0.9)] hover:bg-surface-container transition-all active:scale-95">
+<span class="material-symbols-outlined text-[20px] text-primary">history</span>
+<span>View 14 Past Settlements</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<!-- Informational Footnote Card -->
+<div class="p-space-md rounded-lg bg-surface-container-high/40 flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">verified_user</span>
+<p class="font-body-md text-body-md text-secondary leading-snug">
+      SplitNest uses Dijkstra debt minimization. All 5 roommates can reach ₹0 zero-balance with just these 3 direct transfers.
+    </p>
+</div>
+</div>
+<script>
+  // Ensure the Settle bottom tab is marked active
+  document.addEventListener("DOMContentLoaded", () => {
+    const settleTab = document.querySelector('a[data-path="settle-up"]');
+    if (settleTab) {
+      settleTab.classList.remove("text-secondary");
+      settleTab.classList.add("text-on-surface", "font-semibold");
+    }
+
+    // Interactive Gentle Nudge button feedback
+    const nudgeBtn = document.getElementById("nudge-btn");
+    const nudgeText = document.getElementById("nudge-text");
+    if (nudgeBtn && nudgeText) {
+      nudgeBtn.addEventListener("click", () => {
+        nudgeText.textContent = "WhatsApp Nudge Sent!";
+        nudgeBtn.classList.add("bg-primary-container", "text-on-primary-fixed");
+        setTimeout(() => {
+          nudgeText.textContent = "Nudge Sent Again";
+          nudgeBtn.classList.remove("bg-primary-container", "text-on-primary-fixed");
+        }, 2500);
+      });
+    }
+
+    // Pay UPI haptic trigger placeholder
+    const payBtn = document.getElementById("pay-upi-btn");
+    if (payBtn) {
+      payBtn.addEventListener("click", () => {
+        payBtn.classList.add("scale-95");
+        setTimeout(() => payBtn.classList.remove("scale-95"), 150);
+      });
+    }
+  });
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe px-margin pointer-events-none" data-active-classes="text-on-surface font-semibold"><div class="pointer-events-auto mx-auto max-w-md mb-space-sm bg-surface-container-lowest/90 backdrop-blur-xl rounded-full px-space-md py-space-xs shadow-[0px_14px_28px_-6px_rgba(19,22,20,0.1),0px_4px_10px_-2px_rgba(19,22,20,0.05),inset_0px_2px_4px_rgba(255,255,255,0.95)] flex items-center justify-between"><a class="flex-1 flex flex-col items-center justify-center min-w-[44px] min-h-[44px] py-1 text-secondary transition-colors hover:text-on-surface" data-path="summary-and-balances" href="#"><span class="material-symbols-outlined text-[22px]">grid_view</span><span class="font-label-sm text-label-sm mt-0.5">Home</span></a><a class="flex-1 flex flex-col items-center justify-center min-w-[44px] min-h-[44px] py-1 text-secondary transition-colors hover:text-on-surface" data-path="expenses-feed" href="#"><span class="material-symbols-outlined text-[22px]">receipt_long</span><span class="font-label-sm text-label-sm mt-0.5">Expenses</span></a><div class="flex items-center justify-center px-space-xs"><button aria-label="Quick Add Expense" class="w-12 h-12 -mt-4 rounded-full bg-primary-container text-on-primary-fixed shadow-[0px_12px_24px_-4px_rgba(190,242,38,0.5),0px_4px_10px_rgba(19,22,20,0.12),inset_0px_2px_2px_rgba(255,255,255,0.8),inset_0px_-3px_3px_rgba(142,194,0,0.35)] flex items-center justify-center transition-transform active:scale-90"><span class="material-symbols-outlined text-[26px] font-bold">add</span></button></div><a aria-current="page" class="flex-1 flex flex-col items-center justify-center min-w-[44px] min-h-[44px] py-1 transition-colors text-on-surface font-semibold" data-path="settle-up" href="#"><span class="material-symbols-outlined text-[22px]">account_balance_wallet</span><span class="font-label-sm text-label-sm mt-0.5">Settle</span></a><a class="flex-1 flex flex-col items-center justify-center min-w-[44px] min-h-[44px] py-1 text-secondary transition-colors hover:text-on-surface" data-path="profile-and-upi-qr" href="#"><span class="material-symbols-outlined text-[22px]">qr_code_2</span><span class="font-label-sm text-label-sm mt-0.5">Profile</span></a></div></nav></body></html>

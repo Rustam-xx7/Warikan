@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#f7fbf4;}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary": "#5c5f5c", "secondary-fixed-dim": "#c5c7c3", "error-container": "#ffdad6", "on-error-container": "#93000a", "surface-dim": "#d7dbd5", "tertiary-container": "#ffd7d5", "surface-container-low": "#f1f5ee", "outline": "#747a62", "on-tertiary": "#ffffff", "inverse-surface": "#2d322d", "surface-tint": "#4e6700", "surface-container": "#ebefe8", "primary": "#4e6700", "on-surface-variant": "#444934", "on-error": "#ffffff", "inverse-primary": "#a6d700", "on-surface": "#181d19", "surface": "#f7fbf4", "tertiary-fixed-dim": "#ffb3b0", "on-primary": "#ffffff", "primary-fixed-dim": "#a6d700", "on-tertiary-container": "#b43438", "secondary-fixed": "#e1e3df", "surface-container-highest": "#e0e4dd", "inverse-on-surface": "#eef2eb", "on-secondary-fixed-variant": "#454745", "surface-variant": "#e0e4dd", "outline-variant": "#c4c9ae", "on-tertiary-fixed-variant": "#8c1520", "on-secondary-container": "#626562", "on-tertiary-fixed": "#410006", "on-secondary": "#ffffff", "on-secondary-fixed": "#191c1a", "primary-fixed": "#c0f429", "surface-container-high": "#e5e9e3", "surface-bright": "#f7fbf4", "primary-container": "#bef226", "on-primary-fixed": "#151f00", "tertiary-fixed": "#ffdad8", "error": "#ba1a1a", "on-primary-fixed-variant": "#3a4d00", "secondary-container": "#e1e3df", "on-background": "#181d19", "background": "#f7fbf4", "surface-container-lowest": "#ffffff", "tertiary": "#ae2f34", "on-primary-container": "#526c00" }, "borderRadius": { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, "spacing": { "space-xl": "1.75rem", "margin": "1.25rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "space-md": "1rem", "space-lg": "1.25rem", "gutter": "1rem" }, "fontFamily": { "headline-md": ["Plus Jakarta Sans"], "display-hero": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "currency-large": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "currency-medium": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"] }, "fontSize": { "headline-md": ["22px", {"lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "700"}], "display-hero": ["44px", {"lineHeight": "52px", "letterSpacing": "-0.03em", "fontWeight": "800"}], "label-lg": ["14px", {"lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "700"}], "currency-large": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.03em", "fontWeight": "800"}], "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "500"}], "body-md": ["14px", {"lineHeight": "22px", "fontWeight": "400"}], "currency-medium": ["22px", {"lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "headline-lg-mobile": ["26px", {"lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700"}], "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}], "headline-sm": ["18px", {"lineHeight": "26px", "fontWeight": "600"}] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface min-h-screen flex flex-col antialiased selection:bg-primary-container"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="Go Back" class="w-11 h-11 rounded-full bg-surface-container-lowest shadow-[0px_6px_14px_-2px_rgba(19,22,20,0.05),inset_0px_2px_4px_rgba(255,255,255,0.9)] flex items-center justify-center text-on-surface transition-transform active:scale-95" onclick="history.back()"><span class="material-symbols-outlined text-[20px]">arrow_back</span></button><h1 class="font-headline-sm text-headline-sm text-on-surface tracking-tight">Empty States</h1></div><div class="flex items-center gap-space-sm"><div class="p-0.5 rounded-full bg-surface-container-lowest shadow-[0px_6px_14px_-2px_rgba(19,22,20,0.05),inset_0px_2px_4px_rgba(255,255,255,0.9)]"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrDhN6nN3XjOA6W2D1E_jZtHUpIoTPm1imOmkVMRtwl9_aYQnNIM7_MrHAx-WNPQN0HVK_T9cZOARTORs8wuH0jzAjnvZyOs9EaDmtFte8yC9vnF6VEyvzdDNDvWmQ_6Ewyi-20QdKjKIWREEIHBnrWCcqBPd92FbUimCMkRpJKyEUQVVEJnHJVPVYsGB5kiDJPCm4HNQkBT1wn6AF3BdTDnzMfbt6F0K_tBFq1nRFvXTCQoJEpfBoLOFA"/></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-safe bg-surface"><div class="flex flex-col w-full px-margin pb-28 gap-space-lg">
+<!-- Segmented View Toggle / Interactive Filter -->
+<div class="w-full mt-2 bg-surface-container-high p-1 rounded-full flex items-center justify-between shadow-[inset_0px_2px_4px_rgba(0,0,0,0.05)]">
+<button class="flex-1 py-2 rounded-full font-label-md text-label-md text-on-surface bg-surface-container-lowest shadow-[0px_2px_8px_rgba(19,22,20,0.06)] transition-all active:scale-95 text-center" id="tab-all" onclick="showState('both')">
+      Compare Both
+    </button>
+<button class="flex-1 py-2 rounded-full font-label-md text-label-md text-secondary transition-all active:scale-95 text-center" id="tab-settled" onclick="showState('settled')">
+      Settled Up
+    </button>
+<button class="flex-1 py-2 rounded-full font-label-md text-label-md text-secondary transition-all active:scale-95 text-center" id="tab-fresh" onclick="showState('fresh')">
+      Fresh Start
+    </button>
+</div>
+<!-- State 1: All Settled Up! -->
+<div class="w-full bg-surface-container-lowest rounded-lg p-space-lg shadow-[0px_14px_28px_-6px_rgba(19,22,20,0.06),0px_4px_10px_-2px_rgba(19,22,20,0.03)] relative overflow-hidden transition-all duration-300" id="card-settled">
+<!-- Ambient Tactile Glow -->
+<div class="absolute -top-12 -right-12 w-44 h-44 bg-primary-container/20 rounded-full blur-2xl pointer-events-none"></div>
+<div class="absolute -bottom-10 -left-10 w-36 h-36 bg-surface-container/60 rounded-full blur-xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col items-center text-center">
+<!-- Apartment / Flat Chip Tag -->
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm mb-4">
+<span class="w-2 h-2 rounded-full bg-primary-container shadow-[0_0_6px_rgba(190,242,38,0.8)]"></span>
+        Sunnyvale Apt #402 • Current Ledger
+      </div>
+<!-- Claymorphic 3D Illustration Container -->
+<div class="relative w-36 h-36 flex items-center justify-center my-2">
+<!-- Backdrop Plush Pillow -->
+<div class="absolute inset-2 rounded-full bg-gradient-to-b from-surface-container-low to-surface-container shadow-[inset_0px_3px_6px_rgba(255,255,255,0.9),0px_10px_20px_-4px_rgba(19,22,20,0.08)]"></div>
+<!-- Inline Animated Clay Illustration: Peaceful Coffee Mug & Sparkles -->
+<svg class="w-28 h-28 relative z-10 drop-shadow-[0_8px_12px_rgba(19,22,20,0.12)]" fill="none" viewbox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+<!-- Soft Cup Saucer -->
+<ellipse cx="60" cy="98" fill="#E0E4DD" rx="42" ry="9"></ellipse>
+<ellipse cx="60" cy="96" fill="#F1F5EE" rx="38" ry="7"></ellipse>
+<!-- Mug Handle Clay -->
+<path d="M78 52 C94 52, 95 78, 76 80" fill="none" filter="drop-shadow(0px 3px 4px rgba(0,0,0,0.1))" stroke="#bef226" stroke-linecap="round" stroke-width="8"></path>
+<path d="M78 52 C92 52, 93 76, 76 78" fill="none" opacity="0.8" stroke="#ffffff" stroke-linecap="round" stroke-width="2"></path>
+<!-- Mug Base Solid Clay Body -->
+<path d="M38 46 C38 42, 82 42, 82 46 L78 84 C77 92, 43 92, 42 84 Z" fill="url(#clayMugGrad)"></path>
+<!-- Mug Inner Coffee Surface -->
+<ellipse cx="60" cy="46" fill="#444934" rx="22" ry="5.5"></ellipse>
+<ellipse cx="60" cy="46" fill="#5C5F5C" rx="19" ry="4"></ellipse>
+<ellipse cx="58" cy="45" fill="#181D19" rx="14" ry="2.5"></ellipse>
+<!-- Smiling Clay Face on Mug -->
+<circle cx="53" cy="64" fill="#181D19" r="2.2"></circle>
+<circle cx="67" cy="64" fill="#181D19" r="2.2"></circle>
+<path d="M56 71 C58 75, 62 75, 64 71" fill="none" stroke="#181D19" stroke-linecap="round" stroke-width="2.2"></path>
+<!-- Cute Cheek Blush Dots -->
+<circle cx="49" cy="68" fill="#ffb3b0" opacity="0.6" r="2.5"></circle>
+<circle cx="71" cy="68" fill="#ffb3b0" opacity="0.6" r="2.5"></circle>
+<!-- Friendly Steam Wiggles -->
+<path d="M52 34 C50 28, 54 24, 52 18" fill="none" opacity="0.85" stroke="#bef226" stroke-linecap="round" stroke-width="2.5">
+<animate attributename="d" dur="3s" repeatcount="indefinite" values="M52 34 C50 28, 54 24, 52 18; M52 34 C54 28, 50 24, 52 18; M52 34 C50 28, 54 24, 52 18"></animate>
+</path>
+<path d="M66 32 C68 26, 64 22, 67 16" fill="none" opacity="0.85" stroke="#bef226" stroke-linecap="round" stroke-width="2.5">
+<animate attributename="d" dur="3.5s" repeatcount="indefinite" values="M66 32 C68 26, 64 22, 67 16; M66 32 C64 26, 68 22, 67 16; M66 32 C68 26, 64 22, 67 16"></animate>
+</path>
+<!-- Lime Sparkles -->
+<path d="M22 36 L24 30 L30 28 L24 26 L22 20 L20 26 L14 28 L20 30 Z" fill="#bef226" filter="drop-shadow(0 2px 4px rgba(190,242,38,0.5))"></path>
+<path d="M96 28 L97.5 24 L102 22.5 L97.5 21 L96 16.5 L94.5 21 L90 22.5 L94.5 24 Z" fill="#bef226"></path>
+<circle cx="28" cy="80" fill="#c0f429" r="3"></circle>
+<circle cx="98" cy="74" fill="#c0f429" r="2"></circle>
+<defs>
+<lineargradient gradientunits="userSpaceOnUse" id="clayMugGrad" x1="38" x2="82" y1="42" y2="92">
+<stop offset="0%" stop-color="#FFFFFF"></stop>
+<stop offset="60%" stop-color="#EBF1E8"></stop>
+<stop offset="100%" stop-color="#D7DBD5"></stop>
+</lineargradient>
+</defs>
+</svg>
+<!-- Micro Floating Badge -->
+<div class="absolute bottom-1 right-2 bg-primary-container text-on-primary-container px-2 py-0.5 rounded-full font-label-sm text-label-sm shadow-[0_4px_10px_rgba(190,242,38,0.4)] flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>₹0.00</span>
+</div>
+</div>
+<!-- Text Grouping -->
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mt-2 tracking-tight">Zero Awkward Debt!</h2>
+<p class="font-body-md text-body-md text-secondary mt-1.5 max-w-[270px]">
+        No pending balances in Sunnyvale Apt #402. Everyone is fully squared away.
+      </p>
+<!-- Flatmate Mini Avatars Status Row -->
+<div class="flex items-center gap-2 mt-4 py-2 px-3 bg-surface-container-low rounded-full">
+<div class="flex -space-x-2 overflow-hidden">
+<div class="w-6 h-6 rounded-full bg-primary-container flex items-center justify-center font-label-sm text-label-sm text-on-primary-container ring-0 shadow-[0_2px_4px_rgba(0,0,0,0.1)]">
+            AK
+          </div>
+<div class="w-6 h-6 rounded-full bg-surface-container-highest flex items-center justify-center font-label-sm text-label-sm text-on-surface ring-0 shadow-[0_2px_4px_rgba(0,0,0,0.1)]">
+            SR
+          </div>
+<div class="w-6 h-6 rounded-full bg-secondary-container flex items-center justify-center font-label-sm text-label-sm text-on-secondary-container ring-0 shadow-[0_2px_4px_rgba(0,0,0,0.1)]">
+            JD
+          </div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">3 flatmates all clear</span>
+</div>
+<!-- Action Button Pill with Tactile Clay Depth -->
+<button class="w-full mt-6 py-4 px-6 rounded-full bg-primary-container text-on-primary-container font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-[0px_12px_24px_-4px_rgba(190,242,38,0.45),0px_4px_10px_rgba(19,22,20,0.08),inset_0px_2px_2px_rgba(255,255,255,0.7),inset_0px_-3px_3px_rgba(142,194,0,0.35)] transition-all active:scale-[0.98] active:shadow-[0px_4px_8px_rgba(190,242,38,0.3)]">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>+ Add New Expense</span>
+</button>
+</div>
+</div>
+<!-- State 2: No Expenses Yet -->
+<div class="w-full bg-surface-container-lowest rounded-lg p-space-lg shadow-[0px_14px_28px_-6px_rgba(19,22,20,0.06),0px_4px_10px_-2px_rgba(19,22,20,0.03)] relative overflow-hidden transition-all duration-300" id="card-fresh">
+<!-- Ambient Subtle Depth -->
+<div class="absolute -top-12 -left-12 w-40 h-40 bg-surface-container-high/40 rounded-full blur-2xl pointer-events-none"></div>
+<div class="absolute -bottom-8 -right-8 w-36 h-36 bg-primary-container/15 rounded-full blur-xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col items-center text-center">
+<!-- Fresh Month Tag -->
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm mb-4">
+<span class="material-symbols-outlined text-[13px] text-primary">calendar_today</span>
+        New Billing Cycle • October
+      </div>
+<!-- Claymorphic 3D Illustration: Floating Receipt & Clean Note -->
+<div class="relative w-36 h-36 flex items-center justify-center my-2">
+<!-- Soft Circular Cushion Substrate -->
+<div class="absolute inset-2 rounded-full bg-gradient-to-b from-surface-container-low to-surface-container shadow-[inset_0px_3px_6px_rgba(255,255,255,0.9),0px_10px_20px_-4px_rgba(19,22,20,0.08)]"></div>
+<!-- Inline Tactile Bill/Receipt SVG Illustration -->
+<svg class="w-28 h-28 relative z-10 drop-shadow-[0_10px_14px_rgba(19,22,20,0.12)]" fill="none" viewbox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+<!-- Back Tilt Fold Paper -->
+<rect fill="#E0E4DD" height="70" opacity="0.6" rx="10" transform="rotate(-6 36 24)" width="46" x="36" y="24"></rect>
+<!-- Main Floating Clay Receipt Card -->
+<g filter="drop-shadow(0 6px 10px rgba(0,0,0,0.08))">
+<rect fill="url(#claySheetGrad)" height="74" rx="10" width="48" x="38" y="20"></rect>
+<!-- Inner Rim Glow -->
+<rect fill="none" height="72" opacity="0.8" rx="9" stroke="#ffffff" stroke-width="1.5" width="46" x="39" y="21"></rect>
+</g>
+<!-- Perforated Top Grips -->
+<circle cx="48" cy="27" fill="#E0E4DD" r="2.2"></circle>
+<circle cx="62" cy="27" fill="#E0E4DD" r="2.2"></circle>
+<circle cx="76" cy="27" fill="#E0E4DD" r="2.2"></circle>
+<!-- Mint Accent Bar on Receipt -->
+<rect fill="#bef226" height="5" rx="2.5" width="32" x="46" y="36"></rect>
+<!-- Tactile Mock Invoice Lines -->
+<rect fill="#D7DBD5" height="3" rx="1.5" width="22" x="46" y="47"></rect>
+<rect fill="#bef226" height="3" rx="1.5" width="6" x="72" y="47"></rect>
+<rect fill="#D7DBD5" height="3" rx="1.5" width="26" x="46" y="55"></rect>
+<rect fill="#A6D700" height="3" rx="1.5" width="3" x="75" y="55"></rect>
+<rect fill="#D7DBD5" height="3" rx="1.5" width="18" x="46" y="63"></rect>
+<rect fill="#D7DBD5" height="3" rx="1.5" width="10" x="68" y="63"></rect>
+<!-- Zigzag Clay Bottom Tears -->
+<path d="M42 88 L46 92 L50 88 L54 92 L58 88 L62 92 L66 88 L70 92 L74 88 L78 92 L82 88" fill="none" stroke="#D7DBD5" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+<!-- Floating Magnifier / Camera Lens Badge -->
+<g filter="drop-shadow(0 4px 6px rgba(0,0,0,0.15))">
+<circle cx="78" cy="74" fill="#131614" r="14"></circle>
+<circle cx="78" cy="74" fill="#1E231F" r="11"></circle>
+<circle cx="78" cy="74" fill="#bef226" opacity="0.3" r="8"></circle>
+<path d="M74 74 L82 74 M78 70 L78 78" stroke="#bef226" stroke-linecap="round" stroke-width="2.2"></path>
+</g>
+<defs>
+<lineargradient gradientunits="userSpaceOnUse" id="claySheetGrad" x1="38" x2="86" y1="20" y2="94">
+<stop offset="0%" stop-color="#FFFFFF"></stop>
+<stop offset="80%" stop-color="#F7FAF5"></stop>
+<stop offset="100%" stop-color="#E8ECE5"></stop>
+</lineargradient>
+</defs>
+</svg>
+<!-- Fresh Badge -->
+<div class="absolute top-1 left-2 bg-surface-container-high text-on-surface px-2 py-0.5 rounded-full font-label-sm text-label-sm shadow-sm flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>Ready</span>
+</div>
+</div>
+<!-- Text Grouping -->
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mt-2 tracking-tight">Fresh Sheet, Clean Start</h2>
+<p class="font-body-md text-body-md text-secondary mt-1.5 max-w-[280px]">
+        Bills logged here will automatically divide between flatmates without messy calculations.
+      </p>
+<!-- Instant Perk Badges -->
+<div class="grid grid-cols-2 gap-2 w-full mt-4">
+<div class="flex items-center gap-2 p-2.5 bg-surface-container-low rounded-xl text-left">
+<div class="w-7 h-7 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary shadow-[0_2px_4px_rgba(0,0,0,0.04)]">
+<span class="material-symbols-outlined text-[16px]">receipt_long</span>
+</div>
+<div class="min-w-0 flex-1">
+<p class="font-label-md text-label-md text-on-surface truncate">Auto Splits</p>
+<p class="font-label-sm text-label-sm text-secondary truncate">Equal or custom</p>
+</div>
+</div>
+<div class="flex items-center gap-2 p-2.5 bg-surface-container-low rounded-xl text-left">
+<div class="w-7 h-7 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary shadow-[0_2px_4px_rgba(0,0,0,0.04)]">
+<span class="material-symbols-outlined text-[16px]">document_scanner</span>
+</div>
+<div class="min-w-0 flex-1">
+<p class="font-label-md text-label-md text-on-surface truncate">OCR Read</p>
+<p class="font-label-sm text-label-sm text-secondary truncate">Snap &amp; detect</p>
+</div>
+</div>
+</div>
+<!-- Action Button Pill: Obsidian Tactile High Contrast Pill -->
+<button class="w-full mt-6 py-4 px-6 rounded-full bg-inverse-surface text-inverse-on-surface font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-[0px_16px_32px_-8px_rgba(19,22,20,0.3),inset_0px_1px_1px_rgba(255,255,255,0.18)] transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-[20px] text-primary-container">photo_camera</span>
+<span>Scan First Receipt</span>
+</button>
+</div>
+</div>
+<!-- Helpful Micro-Hint Clay Bar -->
+<div class="w-full bg-surface-container-low p-4 rounded-xl flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[20px]">lightbulb</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-label-md text-label-md text-on-surface">Pro tip for roommates</p>
+<p class="font-body-md text-body-md text-secondary text-xs">Snap grocery receipts as soon as you unload bags to avoid month-end reconciliation headaches.</p>
+</div>
+</div>
+</div>
+<script>
+  function showState(view) {
+    const cardSettled = document.getElementById('card-settled');
+    const cardFresh = document.getElementById('card-fresh');
+    const tabAll = document.getElementById('tab-all');
+    const tabSettled = document.getElementById('tab-settled');
+    const tabFresh = document.getElementById('tab-fresh');
+
+    const activeTabClass = ['bg-surface-container-lowest', 'text-on-surface', 'shadow-[0px_2px_8px_rgba(19,22,20,0.06)]'];
+    const inactiveTabClass = ['text-secondary'];
+
+    // Reset tab buttons
+    [tabAll, tabSettled, tabFresh].forEach(btn => {
+      btn.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'shadow-[0px_2px_8px_rgba(19,22,20,0.06)]');
+      btn.classList.add('text-secondary');
+    });
+
+    if (view === 'settled') {
+      cardSettled.classList.remove('hidden');
+      cardFresh.classList.add('hidden');
+      tabSettled.classList.add(...activeTabClass);
+      tabSettled.classList.remove(...inactiveTabClass);
+    } else if (view === 'fresh') {
+      cardSettled.classList.add('hidden');
+      cardFresh.classList.remove('hidden');
+      tabFresh.classList.add(...activeTabClass);
+      tabFresh.classList.remove(...inactiveTabClass);
+    } else {
+      cardSettled.classList.remove('hidden');
+      cardFresh.classList.remove('hidden');
+      tabAll.classList.add(...activeTabClass);
+      tabAll.classList.remove(...inactiveTabClass);
+    }
+  }
+</script></main></body></html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "inverse-surface": "#2d322d", "surface-container-low": "#f1f5ee", "surface-container-high": "#e5e9e3", "on-secondary-container": "#626562", "inverse-on-surface": "#eef2eb", "secondary-fixed": "#e1e3df", "tertiary-fixed-dim": "#ffb3b0", "surface-container": "#ebefe8", "surface": "#f7fbf4", "primary": "#4e6700", "primary-container": "#bef226", "on-secondary-fixed-variant": "#454745", "outline": "#747a62", "on-secondary": "#ffffff", "secondary": "#5c5f5c", "on-surface-variant": "#444934", "surface-variant": "#e0e4dd", "surface-tint": "#4e6700", "background": "#f7fbf4", "on-error-container": "#93000a", "on-error": "#ffffff", "secondary-container": "#e1e3df", "tertiary-container": "#ffd7d5", "error-container": "#ffdad6", "on-primary": "#ffffff", "error": "#ba1a1a", "on-tertiary": "#ffffff", "surface-bright": "#f7fbf4", "surface-container-highest": "#e0e4dd", "outline-variant": "#c4c9ae", "tertiary-fixed": "#ffdad8", "on-primary-container": "#526c00", "on-primary-fixed": "#151f00", "inverse-primary": "#a6d700", "surface-container-lowest": "#ffffff", "secondary-fixed-dim": "#c5c7c3", "on-surface": "#181d19", "primary-fixed": "#c0f429", "on-secondary-fixed": "#191c1a", "tertiary": "#ae2f34", "on-tertiary-fixed": "#410006", "on-background": "#181d19", "on-tertiary-fixed-variant": "#8c1520", "primary-fixed-dim": "#a6d700", "on-tertiary-container": "#b43438", "surface-dim": "#d7dbd5", "on-primary-fixed-variant": "#3a4d00" }, "borderRadius": { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, "spacing": { "gutter": "1rem", "space-xl": "1.75rem", "space-md": "1rem", "space-xs": "0.25rem", "margin": "1.25rem", "space-lg": "1.25rem", "space-sm": "0.5rem" }, "fontFamily": { "label-md": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "display-hero": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "currency-medium": ["Plus Jakarta Sans"], "currency-large": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"] }, "fontSize": { "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}], "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "500"}], "display-hero": ["44px", {"lineHeight": "52px", "letterSpacing": "-0.03em", "fontWeight": "800"}], "headline-md": ["22px", {"lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "700"}], "currency-medium": ["22px", {"lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "currency-large": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.03em", "fontWeight": "800"}], "headline-lg-mobile": ["26px", {"lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "headline-sm": ["18px", {"lineHeight": "26px", "fontWeight": "600"}], "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700"}], "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "label-lg": ["14px", {"lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "700"}], "body-md": ["14px", {"lineHeight": "22px", "fontWeight": "400"}] } } } };</script><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes limeBreath {
+      0%, 100% {
+        box-shadow: 0 2px 10px rgba(190, 242, 38, 0.3);
+      }
+      50% {
+        box-shadow: 0 4px 20px rgba(190, 242, 38, 0.6);
+      }
+    }
+
+    @keyframes modalPopIn {
+      from {
+        opacity: 0;
+        transform: scale(0.92) translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .animate-stagger-1 { animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 0.04s; }
+    .animate-stagger-2 { animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 0.10s; }
+    .animate-stagger-3 { animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 0.16s; }
+    .animate-stagger-4 { animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 0.22s; }
+    .animate-stagger-5 { animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 0.28s; }
+    .animate-stagger-6 { animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: 0.34s; }
+
+    .lime-breath-glow {
+      animation: limeBreath 3s ease-in-out infinite;
+    }
+
+    .modal-pop-in {
+      animation: modalPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .flatmate-row-selected {
+      background-color: rgba(190, 242, 38, 0.06);
+      box-shadow: inset 0 0 0 1px rgba(190, 242, 38, 0.35);
+      border-radius: 0.75rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-stagger-1,
+      .animate-stagger-2,
+      .animate-stagger-3,
+      .animate-stagger-4,
+      .animate-stagger-5,
+      .animate-stagger-6,
+      .lime-breath-glow,
+      .modal-pop-in {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      * {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head><body class="dark bg-[#101411] font-body-md text-white antialiased flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-[#101411]/85 backdrop-blur-xl pt-safe border-b border-white/5"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="Go Back" class="w-11 h-11 rounded-full bg-[#171f18] border border-white/10 flex items-center justify-center text-white active:scale-95 transition-all shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]" onclick="history.back()"><span class="material-symbols-outlined text-[20px]">arrow_back</span></button><h1 class="font-headline-sm text-headline-sm text-white tracking-tight leading-none">Expense Details</h1></div><div class="flex items-center"><div class="w-9 h-9 rounded-full bg-[#1c261e] border border-[#bef226]/30 flex items-center justify-center"><span class="material-symbols-outlined text-[#bef226] text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-safe bg-[#101411]"><div class="flex flex-col w-full px-margin pb-10 space-y-space-lg">
+<!-- Top Utility Context (Header handled by App Shell, subtle context row for sub-actions) -->
+<div class="flex items-center justify-between pt-space-xs animate-stagger-1"><div class="flex items-center gap-space-xs text-[#9cb09b] font-label-md text-label-md"><span class="material-symbols-outlined text-[16px] text-[#bef226]">verified</span><span>Expense ID #SN-9284</span></div><div class="flex items-center gap-space-sm"><button aria-label="Receipt Attachment" class="w-9 h-9 rounded-full bg-[#171f18] border border-white/10 flex items-center justify-center text-[#9cb09b] hover:text-white active:scale-95 transition-all shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)]" onclick="openReceiptModal()"><span class="material-symbols-outlined text-[18px]">receipt_long</span></button><button aria-label="More options" class="w-9 h-9 rounded-full bg-[#171f18] border border-white/10 flex items-center justify-center text-[#9cb09b] hover:text-white active:scale-95 transition-all shadow-[inset_0_1px_1px_rgba(255,255,255,0.08)]" onclick="showToast('More options: Export PDF or Share')"><span class="material-symbols-outlined text-[18px]">more_horiz</span></button></div></div>
+<!-- Hero Clay Card (Obsidian Feature Card) -->
+<div class="relative overflow-hidden rounded-lg bg-[#161e17] border border-white/10 text-white p-space-lg shadow-[0_20px_40px_-12px_rgba(0,0,0,0.7)] active:scale-[0.98] transition-transform duration-150 cursor-pointer animate-stagger-2"><div class="absolute -right-10 -top-10 w-44 h-44 bg-[#bef226]/15 rounded-full blur-3xl pointer-events-none"></div><div class="relative z-10 flex flex-col space-y-space-md"><div class="flex items-center justify-between flex-wrap gap-space-xs"><span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#bef226] text-[#151f00] font-label-md text-label-md font-bold lime-breath-glow"><span class="material-symbols-outlined text-[14px]">shopping_cart</span> Groceries</span><span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 text-[#dbe5d9] font-label-sm text-label-sm backdrop-blur-sm border border-white/10"><span class="material-symbols-outlined text-[12px] text-[#bef226]">home</span> Apt 402 Flatmates</span></div><div class="space-y-1"><h2 class="font-headline-lg-mobile text-headline-lg-mobile tracking-tight text-white font-bold">Whole Foods Grocery Run</h2><div class="flex items-baseline gap-2"><span class="font-currency-large text-currency-large text-[#bef226] font-extrabold tracking-tight drop-shadow-[0_0_14px_rgba(190,242,38,0.28)]">₹2,850</span><span class="font-body-md text-body-md text-[#9cb09b]">total spend</span></div></div><div class="pt-2 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1 text-[#9cb09b] font-label-md text-label-md"><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px] text-[#bef226]">account_circle</span><span>Paid by <strong class="text-white font-semibold">Alex (You)</strong></span></div><div class="flex items-center gap-1 text-[#607361] text-label-sm"><span class="material-symbols-outlined text-[13px]">schedule</span><span>Oct 24, 2024 · 7:42 PM</span></div></div></div></div>
+<!-- Status Split Banner (Clay Pill Card) -->
+<div class="rounded-lg bg-[#171f18] border border-white/10 p-space-md flex items-center gap-space-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)] animate-stagger-3"><div class="w-12 h-12 rounded-full bg-[#bef226]/15 border border-[#bef226]/30 flex items-center justify-center shrink-0 text-[#bef226]"><span class="material-symbols-outlined text-[24px]">pie_chart</span></div><div class="flex-1 min-w-0"><p class="font-label-lg text-label-lg text-white font-semibold truncate">Split equally among 4 flatmates</p><p class="font-body-md text-body-md text-[#9cb09b]"><strong class="text-white font-label-md">₹712.50</strong> each person's portion</p></div><div class="px-2.5 py-1 rounded-full bg-[#243126] border border-white/10 font-label-sm text-label-sm text-[#9cb09b] shrink-0">1/4 Paid</div></div>
+<!-- Individual Breakdown Card -->
+<div class="rounded-lg bg-[#161e17] border border-white/10 p-space-lg space-y-space-md shadow-[0_10px_24px_-6px_rgba(0,0,0,0.5)] animate-stagger-4"><div class="flex items-center justify-between pb-space-xs border-b border-white/10"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-[#bef226] text-[20px]">groups</span><h3 class="font-headline-sm text-headline-sm text-white font-bold">Individual Breakdown</h3></div><span class="font-label-sm text-label-sm text-[#9cb09b]">4 Shares</span></div><div class="divide-y divide-white/10"><div class="py-space-md first:pt-0 px-2 -mx-2 flex items-center justify-between gap-space-sm transition-all duration-200 cursor-pointer" onclick="selectFlatmateRow(this, 'Alex Morgan · Settled Payer')"><div class="flex items-center gap-space-md min-w-0"><div class="relative shrink-0"><img class="w-11 h-11 rounded-full object-cover border border-[#bef226]/40" data-alt="Close up warm studio portrait of Alex, a smiling 20-something flatmate with glasses and casual sweater, soft mint gradient lighting in clay aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgP-l8HbBePT-3XABxcwAAyEl0uxibfdNQMUsuyDhQ3HE-e3ZtS0pEMsHFen7q68m9khklIv_W1CGaWuVVf96trwTL8OIdPufBLvrc1j2yu1jvYyrVblbkbKXzn5lyS-52kXZc-xe4rSHEAYL9KfOJ1Y-dm4aLVkVE8CMqz_0o96NURPRPXb_qSsubZSagu-LxxzVCLhNNuFM9m9lPUdagk0CsIB2za08Jxh42Crg"/><span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#bef226] text-[#151f00] flex items-center justify-center font-label-sm text-[9px] font-bold shadow-sm">★</span></div><div class="min-w-0"><div class="flex items-center gap-1.5"><span class="font-label-lg text-label-lg text-white font-semibold truncate">Alex Morgan</span><span class="font-label-sm text-label-sm text-[#bef226] font-bold">(You)</span></div><p class="font-body-md text-body-md text-[#9cb09b] truncate">Paid ₹2,850 · Gets back <strong class="text-[#bef226] font-label-md">₹2,137.50</strong></p></div></div><span class="shrink-0 px-2.5 py-1 rounded-full bg-[#bef226] text-[#151f00] font-label-sm text-label-sm font-bold shadow-[0_2px_8px_rgba(190,242,38,0.25)]">Settled / Payer</span></div><div class="py-space-md px-2 -mx-2 flex items-center justify-between gap-space-sm transition-all duration-200 cursor-pointer" onclick="selectFlatmateRow(this, 'Rahul Sharma · Owes ₹712.50')"><div class="flex items-center gap-space-md min-w-0"><img class="w-11 h-11 rounded-full object-cover shrink-0 border border-white/10" data-alt="Charming youthful portrait of Rahul, an Indian male flatmate in a modern apartment smiling warmly with soft ambient green daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwEhEkLWKpKg2QurtM_ZH_CEej0WTNWEMx-wNMWzrzJixLHHrYMBCP4wcQ-PcdB3EzRgSGkwGGWLU67_IVNxtXxErIcyfK8RsOZNvxMbd1TlalvvTpGIUOmNaOMcthFhrhdRDL67-sOc61zTw5ELMxWnZKyzFPhDwsI3-Tpq5QoB_Lnhpmd4SeVBeY0PE34OQwl21g1xMCmrdkECTvzSxfDdwqfqGUtiCeFEdQqq0"/><div class="min-w-0"><p class="font-label-lg text-label-lg text-white font-semibold truncate">Rahul Sharma</p><p class="font-body-md text-body-md text-[#ff7a6c] truncate">Owes you <strong class="font-label-md text-[#ff7a6c]">₹712.50</strong></p></div></div><button class="shrink-0 px-2.5 py-1 rounded-full bg-[#ff7a6c]/15 text-[#ff7a6c] border border-[#ff7a6c]/25 font-label-sm text-label-sm font-semibold active:scale-90 transition-all" onclick="event.stopPropagation(); togglePendingBadge(this, 'Rahul Sharma')" type="button">Pending</button></div><div class="py-space-md px-2 -mx-2 flex items-center justify-between gap-space-sm transition-all duration-200 cursor-pointer" onclick="selectFlatmateRow(this, 'Priya Patel · Owes ₹712.50')"><div class="flex items-center gap-space-md min-w-0"><img class="w-11 h-11 rounded-full object-cover shrink-0 border border-white/10" data-alt="Modern candid portrait of Priya, an Indian female student smiling playfully with cozy knit sweater in a minimalist flat setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnAV-d-qOJCP0mJupILL07E_VK3c8Bblj0FtATjH9kXZBJkZVOz_SI3qoFIcWiX5MCT5XL4YnNLp--quTCzhPlCBJfCznGHeZkB05HwM3LAOAVI09TglyF0QFlvhQZsJwt-VfStJANkH85YP4bu-I858aQ1X_fGYQsG3WhwUceu65YkFpKzTacaTbeCmQmzrDO07CeS6ZweQFk_d_q_aOaeaEIJMibwUyeaP9QQbw"/><div class="min-w-0"><p class="font-label-lg text-label-lg text-white font-semibold truncate">Priya Patel</p><p class="font-body-md text-body-md text-[#ff7a6c] truncate">Owes you <strong class="font-label-md text-[#ff7a6c]">₹712.50</strong></p></div></div><button class="shrink-0 px-2.5 py-1 rounded-full bg-[#ff7a6c]/15 text-[#ff7a6c] border border-[#ff7a6c]/25 font-label-sm text-label-sm font-semibold active:scale-90 transition-all" onclick="event.stopPropagation(); togglePendingBadge(this, 'Priya Patel')" type="button">Pending</button></div><div class="py-space-md last:pb-0 px-2 -mx-2 flex items-center justify-between gap-space-sm transition-all duration-200 cursor-pointer" onclick="selectFlatmateRow(this, 'Vikram Rao · Paid ₹712.50 via UPI')"><div class="flex items-center gap-space-md min-w-0"><img class="w-11 h-11 rounded-full object-cover shrink-0 border border-[#34d399]/40" data-alt="Friendly relaxed profile of Vikram, a cheerful flatmate drinking coffee near an open kitchen window with bright organic sunlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfWYK4ZWJ0YLsq2igM2Nt_c1T9jJ_DbG2jTre8Ltvshfw1mC3OEtVEjwOKrs6MJ71as7qAPIKM7js1I_NpX5GIpoATyGDgvEt-XM7mrHUIDSWzDC6oEWkKIt0gKX9Se-2ca2wU79tMI3fb7pC_Hkt9tTGGjHuoOYtcOWU5OtqCKhqtjSNJIqLhbPXG12Pe0dg18cHtBrMTqUbOxIMtgsZqhrhC0kS3U8h4iltBEq4"/><div class="min-w-0"><p class="font-label-lg text-label-lg text-white font-semibold truncate">Vikram Rao</p><p class="font-body-md text-body-md text-[#9cb09b] truncate">Share: ₹712.50 · via UPI</p></div></div><span class="shrink-0 px-2.5 py-1 rounded-full bg-[#34d399]/15 border border-[#34d399]/30 text-[#34d399] font-label-sm text-label-sm flex items-center gap-1 font-semibold"><span class="material-symbols-outlined text-[13px] text-[#34d399]">check_circle</span> Paid · Confirmed</span></div></div></div>
+<!-- Receipt & Activity Log Note -->
+<div class="rounded-lg bg-[#1a211b] border border-white/10 p-space-md flex items-center gap-space-md animate-stagger-5"><div class="w-10 h-10 rounded-full bg-[#111712] border border-white/10 flex items-center justify-center text-[#bef226] shrink-0"><span class="material-symbols-outlined text-[20px]">attachment</span></div><div class="flex-1 min-w-0"><p class="font-label-md text-label-md text-white font-semibold">Receipt attached</p><p class="font-body-md text-body-md text-[#9cb09b] truncate">Created by Alex Morgan with receipt attachment</p></div><button class="px-3.5 py-1.5 rounded-full bg-[#243126] hover:bg-[#2e3e30] border border-white/10 text-white font-label-sm text-label-sm active:scale-95 transition-all shrink-0" onclick="openReceiptModal()">View</button></div>
+<!-- Bottom CTA Actions -->
+<div class="pt-space-sm pb-space-lg flex flex-col space-y-space-sm animate-stagger-6"><button class="w-full py-4 px-6 rounded-full bg-[#bef226] hover:bg-[#cbf547] text-[#151f00] font-label-lg text-label-lg font-bold flex items-center justify-center gap-2 shadow-[0_12px_28px_-4px_rgba(190,242,38,0.45)] active:scale-[0.98] transition-all" id="reminderBtn" onclick="triggerReminderFeedback()"><span class="material-symbols-outlined text-[20px]">notifications_active</span><span>Send Reminder to Rahul &amp; Priya</span></button><div class="flex items-center justify-center gap-6 pt-2"><button class="font-label-md text-label-md text-[#9cb09b] hover:text-white flex items-center gap-1.5 active:scale-95 transition-all py-2 px-3 rounded-full hover:bg-white/5" onclick="showToast('Opening expense editor...')"><span class="material-symbols-outlined text-[16px]">edit</span><span>Edit Expense</span></button><span class="w-1 h-1 rounded-full bg-[#444934]"></span><button class="font-label-md text-label-md text-[#ff7a6c] hover:text-[#ff9387] flex items-center gap-1.5 active:scale-95 transition-all py-2 px-3 rounded-full hover:bg-[#ff7a6c]/10" onclick="showToast('Launching delete confirmation for #SN-9284...')"><span class="material-symbols-outlined text-[16px]">delete_outline</span><span>Delete</span></button></div></div>
+</div>
+<!-- Receipt Lightbox Modal -->
+<div class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 backdrop-blur-md p-5" id="receiptModal" onclick="closeReceiptModal(event)">
+<div class="w-full max-w-sm rounded-lg bg-[#161e17] border border-white/15 p-5 shadow-2xl modal-pop-in relative" onclick="event.stopPropagation()">
+<div class="flex items-center justify-between pb-3 border-b border-white/10">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#bef226] text-[20px]">receipt_long</span>
+<h3 class="font-headline-sm text-headline-sm text-white font-bold">Receipt #SN-9284</h3>
+</div>
+<button aria-label="Close receipt preview" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white active:scale-90 transition-all" onclick="closeReceiptModal()">✕</button>
+</div>
+<div class="my-4 rounded-xl bg-[#101411] border border-white/10 p-4 space-y-2.5 font-body-md text-body-md">
+<div class="flex justify-between text-[#9cb09b]"><span>Merchant</span><span class="text-white font-semibold">Whole Foods Market</span></div>
+<div class="flex justify-between text-[#9cb09b]"><span>Date</span><span class="text-white">Oct 24, 2024 · 7:42 PM</span></div>
+<div class="flex justify-between text-[#9cb09b]"><span>Category</span><span class="text-[#bef226] font-semibold">Groceries</span></div>
+<div class="border-t border-dashed border-white/15 pt-2.5 flex justify-between items-baseline">
+<span class="text-[#9cb09b]">Total Paid</span>
+<span class="font-currency-medium text-currency-medium text-[#bef226] font-bold">₹2,850.00</span>
+</div>
+</div>
+<button class="w-full py-3 rounded-full bg-[#bef226] text-[#151f00] font-label-lg text-label-lg font-bold active:scale-95 transition-all" onclick="closeReceiptModal()">Done</button>
+</div>
+</div>
+<!-- Floating Toast Notification -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[110] pointer-events-none opacity-0 translate-y-4 transition-all duration-300" id="toastNotification">
+<div class="px-4 py-2.5 rounded-full bg-[#1d261e] border border-[#bef226]/40 text-white font-label-md text-label-md shadow-[0_10px_30px_rgba(0,0,0,0.7)] flex items-center gap-2 whitespace-nowrap">
+<span class="material-symbols-outlined text-[#bef226] text-[16px]">check_circle</span>
+<span id="toastMessage">Action completed</span>
+</div>
+</div>
+<script>
+  let toastTimeout;
+  function showToast(message) {
+    const toast = document.getElementById('toastNotification');
+    const msgEl = document.getElementById('toastMessage');
+    if (!toast || !msgEl) return;
+    msgEl.textContent = message;
+    toast.classList.remove('opacity-0', 'translate-y-4');
+    toast.classList.add('opacity-100', 'translate-y-0');
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+      toast.classList.remove('opacity-100', 'translate-y-0');
+      toast.classList.add('opacity-0', 'translate-y-4');
+    }, 2400);
+  }
+
+  function openReceiptModal() {
+    const modal = document.getElementById('receiptModal');
+    if (!modal) return;
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+
+  function closeReceiptModal() {
+    const modal = document.getElementById('receiptModal');
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  }
+
+  function selectFlatmateRow(rowEl, summaryText) {
+    document.querySelectorAll('.flatmate-row-selected').forEach(el => {
+      el.classList.remove('flatmate-row-selected');
+    });
+    rowEl.classList.add('flatmate-row-selected');
+    showToast(summaryText);
+  }
+
+  function togglePendingBadge(btn, name) {
+    if (btn.dataset.pinged === 'true') {
+      showToast(`${name} already pinged`);
+      return;
+    }
+    btn.dataset.pinged = 'true';
+    btn.textContent = '✓ Pinged';
+    btn.className = 'shrink-0 px-2.5 py-1 rounded-full bg-[#bef226]/20 text-[#bef226] border border-[#bef226]/40 font-label-sm text-label-sm font-semibold active:scale-90 transition-all';
+    showToast(`Reminder sent to ${name}!`);
+  }
+
+  function triggerReminderFeedback() {
+    const btn = document.getElementById('reminderBtn');
+    if (!btn) return;
+    const originalContent = btn.innerHTML;
+    
+    btn.innerHTML = `
+      <span class="material-symbols-outlined text-[20px] text-primary">check_circle</span>
+      <span>Nudges Sent via WhatsApp & Push!</span>
+    `;
+    btn.classList.add('bg-surface-container-lowest', 'text-primary');
+    btn.classList.remove('bg-primary-container', 'text-on-primary-container');
+    showToast('Nudges sent to Rahul & Priya!');
+
+    setTimeout(() => {
+      btn.innerHTML = originalContent;
+      btn.classList.remove('bg-surface-container-lowest', 'text-primary');
+      btn.classList.add('bg-primary-container', 'text-on-primary-container');
+    }, 2400);
+  }
+</script></main></body></html>

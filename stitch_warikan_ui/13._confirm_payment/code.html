@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#f7fbf4;}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary": "#5c5f5c", "secondary-fixed-dim": "#c5c7c3", "error-container": "#ffdad6", "on-error-container": "#93000a", "surface-dim": "#d7dbd5", "tertiary-container": "#ffd7d5", "surface-container-low": "#f1f5ee", "outline": "#747a62", "on-tertiary": "#ffffff", "inverse-surface": "#2d322d", "surface-tint": "#4e6700", "surface-container": "#ebefe8", "primary": "#4e6700", "on-surface-variant": "#444934", "on-error": "#ffffff", "inverse-primary": "#a6d700", "on-surface": "#181d19", "surface": "#f7fbf4", "tertiary-fixed-dim": "#ffb3b0", "on-primary": "#ffffff", "primary-fixed-dim": "#a6d700", "on-tertiary-container": "#b43438", "secondary-fixed": "#e1e3df", "surface-container-highest": "#e0e4dd", "inverse-on-surface": "#eef2eb", "on-secondary-fixed-variant": "#454745", "surface-variant": "#e0e4dd", "outline-variant": "#c4c9ae", "on-tertiary-fixed-variant": "#8c1520", "on-secondary-container": "#626562", "on-tertiary-fixed": "#410006", "on-secondary": "#ffffff", "on-secondary-fixed": "#191c1a", "primary-fixed": "#c0f429", "surface-container-high": "#e5e9e3", "surface-bright": "#f7fbf4", "primary-container": "#bef226", "on-primary-fixed": "#151f00", "tertiary-fixed": "#ffdad8", "error": "#ba1a1a", "on-primary-fixed-variant": "#3a4d00", "secondary-container": "#e1e3df", "on-background": "#181d19", "background": "#f7fbf4", "surface-container-lowest": "#ffffff", "tertiary": "#ae2f34", "on-primary-container": "#526c00" }, "borderRadius": { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, "spacing": { "space-xl": "1.75rem", "margin": "1.25rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "space-md": "1rem", "space-lg": "1.25rem", "gutter": "1rem" }, "fontFamily": { "headline-md": ["Plus Jakarta Sans"], "display-hero": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "currency-large": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "currency-medium": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"] }, "fontSize": { "headline-md": ["22px", {"lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "700"}], "display-hero": ["44px", {"lineHeight": "52px", "letterSpacing": "-0.03em", "fontWeight": "800"}], "label-lg": ["14px", {"lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "700"}], "currency-large": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.03em", "fontWeight": "800"}], "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "500"}], "body-md": ["14px", {"lineHeight": "22px", "fontWeight": "400"}], "currency-medium": ["22px", {"lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "headline-lg-mobile": ["26px", {"lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700"}], "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}], "headline-sm": ["18px", {"lineHeight": "26px", "fontWeight": "600"}] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface min-h-screen flex flex-col antialiased selection:bg-primary-container"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="Go Back" class="w-11 h-11 rounded-full bg-surface-container-lowest shadow-[0px_6px_14px_-2px_rgba(19,22,20,0.05),inset_0px_2px_4px_rgba(255,255,255,0.9)] flex items-center justify-center text-on-surface transition-transform active:scale-95" onclick="history.back()"><span class="material-symbols-outlined text-[20px]">arrow_back</span></button><h1 class="font-headline-sm text-headline-sm text-on-surface tracking-tight">Confirm Payment</h1></div><div class="flex items-center gap-space-sm"><div class="p-0.5 rounded-full bg-surface-container-lowest shadow-[0px_6px_14px_-2px_rgba(19,22,20,0.05),inset_0px_2px_4px_rgba(255,255,255,0.9)]"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrDhN6nN3XjOA6W2D1E_jZtHUpIoTPm1imOmkVMRtwl9_aYQnNIM7_MrHAx-WNPQN0HVK_T9cZOARTORs8wuH0jzAjnvZyOs9EaDmtFte8yC9vnF6VEyvzdDNDvWmQ_6Ewyi-20QdKjKIWREEIHBnrWCcqBPd92FbUimCMkRpJKyEUQVVEJnHJVPVYsGB5kiDJPCm4HNQkBT1wn6AF3BdTDnzMfbt6F0K_tBFq1nRFvXTCQoJEpfBoLOFA"/></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-safe bg-surface"><div class="flex flex-col w-full px-margin pb-10 space-y-space-lg select-none">
+<!-- Status Badge with Ping Indicator -->
+<div class="flex items-center justify-between mt-space-sm">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container shadow-[inset_0px_2px_4px_rgba(255,255,255,0.8),0px_4px_10px_rgba(19,22,20,0.03)]">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Action Required</span>
+</div>
+<span class="font-label-md text-label-md text-secondary">Awaiting Your Tap</span>
+</div>
+<!-- Hero Notification-Style Clay Card -->
+<div class="relative w-full rounded-lg bg-surface-container-lowest p-space-lg shadow-[0px_16px_32px_-6px_rgba(19,22,20,0.06),0px_4px_12px_-2px_rgba(19,22,20,0.03)] flex flex-col items-center text-center overflow-hidden">
+<!-- Ambient Top Aura Glow -->
+<div class="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-primary-container/30 blur-2xl pointer-events-none"></div>
+<div class="absolute -bottom-10 -left-10 w-28 h-28 rounded-full bg-secondary-fixed/40 blur-xl pointer-events-none"></div>
+<!-- Animated Tactile Icon Header -->
+<div class="relative mb-4 mt-2">
+<div class="w-20 h-20 rounded-full bg-surface-container-low shadow-[0px_10px_20px_-4px_rgba(19,22,20,0.08),inset_0px_3px_5px_rgba(255,255,255,1),inset_0px_-3px_5px_rgba(190,242,38,0.25)] flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[36px]" style="font-variation-settings: 'FILL' 1;">currency_rupee_circle</span>
+</div>
+<!-- Secondary Floating Micro-Badge -->
+<div class="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-primary-container text-on-primary-container shadow-[0px_4px_8px_rgba(0,0,0,0.1),inset_0px_1px_2px_rgba(255,255,255,0.8)] flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">notifications_active</span>
+</div>
+</div>
+<!-- Payer Avatar + Main Assertion -->
+<div class="flex items-center gap-2 mb-2">
+<img class="w-7 h-7 rounded-full object-cover shadow-[0px_2px_4px_rgba(0,0,0,0.1)]" data-alt="Portrait of Vikram Rao, a friendly young Indian male flatmate in a minimalist modern apartment wearing an olive green casual shirt, soft warm lighting, hyperrealistic, friendly expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2Uht08XzxpuSqxdNPeVCgmQicqjaUGlox-sxxvc_g1NfuSO4XacsIHVL7sU-oxyc5NxERa5TCqPdJfqkrAOYHjK5agbRwu_uFuZ8rnMdOgPJEbfSV1lnP6t-nqn5WtoJNT_zN_AUVhnKSZhL00B-vviA9UJFo_a_wukFj7T_3IN1WTgl2cJ5JfoYyPNsAVhs1-AHTMBBN_hOKpZDPaEAJypI8R3Du_hppwSoa6cA"/>
+<span class="font-headline-sm text-headline-sm text-on-surface">Vikram Rao</span>
+</div>
+<div class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface tracking-tight leading-snug">
+      Marked <span class="text-primary font-bold">₹3,200</span> as paid
+    </div>
+<!-- Transfer Sub-details Tag -->
+<div class="mt-3 px-3 py-1.5 rounded-full bg-surface-container-low text-secondary flex items-center gap-1.5 shadow-[inset_0px_1px_2px_rgba(0,0,0,0.04)]">
+<span class="material-symbols-outlined text-[15px] text-primary">schedule</span>
+<span class="font-label-md text-label-md">Today, 2:45 PM via Google Pay</span>
+</div>
+<div class="mt-1 font-label-sm text-label-sm text-secondary-fixed-dim/90 font-mono tracking-tight">
+      UPI Ref: 429810293812
+    </div>
+<!-- Covered Items Clay Pod -->
+<div class="w-full mt-space-lg pt-space-md border-t-0 rounded-DEFAULT bg-surface-container-low/70 p-3.5 shadow-[inset_0px_2px_4px_rgba(0,0,0,0.03)] text-left">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider block mb-2">Settlement Covers 2 Bills</span>
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2 min-w-0">
+<div class="w-6 h-6 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-[14px]">local_grocery_store</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface truncate">Gourmet Groceries</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold shrink-0">₹2,400</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2 min-w-0">
+<div class="w-6 h-6 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-[14px]">cleaning_services</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface truncate">Maid &amp; Cleaning</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold shrink-0">₹800</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bank / Verification Directive Card -->
+<div class="w-full rounded-lg bg-surface-container-lowest p-space-md shadow-[0px_10px_22px_-4px_rgba(19,22,20,0.04),inset_0px_2px_4px_rgba(255,255,255,0.9)] flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface shrink-0 shadow-[inset_0px_1px_2px_rgba(255,255,255,0.8)]">
+<span class="material-symbols-outlined text-[20px] text-primary">account_balance</span>
+</div>
+<div class="flex flex-col flex-1 min-w-0 pt-0.5">
+<span class="font-label-lg text-label-lg text-on-surface">Target Account Check</span>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">
+        Check your <span class="font-semibold text-on-surface">HDFC Bank account (**4019)</span> or linked UPI app for the incoming credit of <span class="font-semibold text-on-surface">₹3,200</span>.
+      </p>
+</div>
+</div>
+<!-- Action CTA Area -->
+<div class="flex flex-col gap-space-sm pt-space-xs" id="actions-container">
+<!-- Primary Glowing Lime Clay Pill Button -->
+<button class="w-full py-4 px-6 rounded-full bg-primary-container text-on-primary-fixed font-label-lg text-label-lg flex items-center justify-center gap-2.5 shadow-[0px_12px_24px_-4px_rgba(190,242,38,0.45),0px_4px_10px_rgba(19,22,20,0.06),inset_0px_2px_2px_rgba(255,255,255,0.7),inset_0px_-3px_3px_rgba(142,194,0,0.35)] transition-all duration-150 active:scale-[0.98] active:shadow-[0px_4px_8px_rgba(190,242,38,0.3),inset_0px_2px_3px_rgba(0,0,0,0.15)] cursor-pointer" id="btn-confirm">
+<span class="material-symbols-outlined text-[20px] font-bold">check_circle</span>
+<span>Confirm Received (₹3,200)</span>
+</button>
+<!-- Secondary Soft Clay Button -->
+<button class="w-full py-3.5 px-6 rounded-full bg-surface-container-lowest text-tertiary font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-[0px_8px_18px_-3px_rgba(19,22,20,0.05),inset_0px_2px_3px_rgba(255,255,255,0.9)] transition-all duration-150 active:scale-[0.98] active:bg-tertiary-container/30 cursor-pointer" id="btn-decline">
+<span class="material-symbols-outlined text-[19px]">cancel</span>
+<span>Not Received Yet</span>
+</button>
+</div>
+<!-- Reassuring Informational Tip Card -->
+<div class="w-full rounded-DEFAULT bg-surface-container-low p-space-md flex items-start gap-space-sm shadow-[inset_0px_1px_2px_rgba(0,0,0,0.03)]">
+<span class="material-symbols-outlined text-[20px] text-primary shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;">info</span>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+      Confirming will immediately zero out Vikram’s balance and refresh flatmate room analytics.
+    </p>
+</div>
+</div>
+<script>
+  (function() {
+    const confirmBtn = document.getElementById('btn-confirm');
+    const declineBtn = document.getElementById('btn-decline');
+
+    if (confirmBtn) {
+      confirmBtn.addEventListener('click', function() {
+        this.innerHTML = '<span class="material-symbols-outlined animate-spin text-[20px]">sync</span><span>Settling balance...</span>';
+        this.disabled = true;
+        setTimeout(() => {
+          this.className = "w-full py-4 px-6 rounded-full bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-[0px_8px_16px_rgba(78,103,0,0.3)]";
+          this.innerHTML = '<span class="material-symbols-outlined text-[20px]">task_alt</span><span>Payment Reconciled!</span>';
+          if (declineBtn) declineBtn.style.display = 'none';
+        }, 900);
+      });
+    }
+
+    if (declineBtn) {
+      declineBtn.addEventListener('click', function() {
+        this.innerHTML = '<span class="material-symbols-outlined text-[18px]">mark_email_unread</span><span>Nudge sent to Vikram</span>';
+        this.className = "w-full py-3.5 px-6 rounded-full bg-tertiary-container text-on-tertiary-container font-label-lg text-label-lg flex items-center justify-center gap-2";
+      });
+    }
+  })();
+</script></main></body></html>

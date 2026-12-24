@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<meta content="mobile_tab" name="shell-type"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "accent-lime-glow": "rgba(190, 242, 38, 0.28)",
+            "surface-card-highest": "#243126",
+            "text-muted": "#607361",
+            "outline": "#8e937a",
+            "text-primary": "#ffffff",
+            "surface": "#101411",
+            "secondary-fixed-dim": "#bfc9bd",
+            "on-background": "#e0e3de",
+            "surface-card-high": "#1d261e",
+            "on-primary": "#273500",
+            "canvas-elevated": "#111712",
+            "on-error-container": "#ffdad6",
+            "on-primary-fixed-variant": "#3a4d00",
+            "on-tertiary-fixed-variant": "#86211b",
+            "card-border": "rgba(255, 255, 255, 0.08)",
+            "on-tertiary-container": "#ad3d33",
+            "inverse-primary": "#4e6700",
+            "on-error": "#690005",
+            "primary-fixed": "#c0f429",
+            "error-container": "#93000a",
+            "on-secondary-fixed": "#151e16",
+            "on-primary-fixed": "#151f00",
+            "primary-container": "#bef226",
+            "on-secondary-fixed-variant": "#404940",
+            "on-tertiary": "#660707",
+            "inverse-surface": "#e0e3de",
+            "secondary": "#bfc9bd",
+            "surface-container-highest": "#323632",
+            "debt-coral": "#ff7a6c",
+            "card-border-active": "rgba(190, 242, 38, 0.35)",
+            "surface-container": "#1c211d",
+            "background": "#101411",
+            "surface-bright": "#363a36",
+            "surface-container-low": "#181d19",
+            "accent-lime-bright": "#d5f95d",
+            "tertiary-fixed": "#ffdad5",
+            "canvas-dark": "#0c100d",
+            "surface-container-lowest": "#0b0f0c",
+            "secondary-container": "#424b42",
+            "credit-mint": "#34d399",
+            "on-secondary-container": "#b1bbaf",
+            "surface-tint": "#a6d700",
+            "on-tertiary-fixed": "#410001",
+            "on-surface-variant": "#c4c9ae",
+            "tertiary-container": "#ffd7d2",
+            "inverse-on-surface": "#2d312e",
+            "text-secondary": "#9cb09b",
+            "primary-fixed-dim": "#a6d700",
+            "surface-variant": "#323632",
+            "on-primary-container": "#526c00",
+            "secondary-fixed": "#dbe5d9",
+            "tertiary-fixed-dim": "#ffb4aa",
+            "surface-dim": "#101411",
+            "tertiary": "#fffcff",
+            "error": "#ffb4ab",
+            "surface-container-high": "#272b27",
+            "primary": "#fcffe8",
+            "surface-card": "#171f18",
+            "outline-variant": "#444934",
+            "on-surface": "#e0e3de",
+            "on-secondary": "#29332a",
+            "debt-coral-bg": "rgba(255, 122, 108, 0.12)"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "1.25rem",
+            "space-lg": "1.25rem",
+            "space-sm": "0.5rem",
+            "space-xl": "1.75rem",
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "display-hero": ["Plus Jakarta Sans"],
+            "currency-large": ["Plus Jakarta Sans"],
+            "currency-md": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    @layer base {
+      html, body {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        background-color: #101411;
+      }
+      body {
+        overscroll-behavior-y: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .pb-safe {
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      .pt-safe {
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+    .rotate-flip {
+      transform: rotate(180deg);
+    }
+    .card-details {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.35s ease, opacity 0.3s ease, margin-top 0.3s ease;
+    }
+    .member-card.is-expanded .card-details {
+      max-height: 240px;
+      opacity: 1;
+      margin-top: 0.5rem;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-[14px] flex flex-col min-h-screen antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top App Bar -->
+<header class="fixed top-0 inset-x-0 z-40 bg-surface/85 backdrop-blur-xl pt-safe shadow-[0_1px_12px_rgba(0,0,0,0.5)]">
+<div class="h-16 px-margin flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-surface-card-high flex items-center justify-center text-primary-container shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]">
+<span class="material-symbols-outlined text-[20px]">eco</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-[16px] font-bold text-text-primary tracking-tight">SplitNest</span>
+<span class="font-label-sm text-[11px] text-text-secondary tracking-normal">Summary And Balances</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<button aria-label="Notifications" class="relative w-10 h-10 flex items-center justify-center rounded-full text-text-secondary hover:text-text-primary active:scale-95 transition-transform" id="notif-btn">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary-container ring-2 ring-surface"></span>
+</button>
+<button aria-label="Profile" class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-1 text-on-primary active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]">person</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col relative w-full pt-20 pb-32 bg-surface px-margin">
+<div class="flex flex-col w-full gap-space-lg select-none">
+<!-- Subheader row: Apartment Pill & Cycle Status (Closed/Hidden by default) -->
+<div class="relative z-30 flex items-center justify-between gap-space-sm pt-1">
+<!-- Apartment Pill -->
+<div class="relative">
+<button class="inline-flex items-center gap-2 bg-surface-container-low px-3.5 py-1.5 rounded-full shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)] cursor-pointer active:scale-95 transition-all select-none hover:bg-surface-card-high border border-card-border" id="apt-selector-btn" type="button">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-credit-mint opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-credit-mint"></span>
+</span>
+<span class="font-headline-sm text-[14px] font-semibold text-text-primary tracking-tight" id="apt-name-label">Sunnyvale Apt #402</span>
+<span class="material-symbols-outlined text-[16px] text-text-muted transition-transform duration-300" id="apt-chevron">keyboard_arrow_down</span>
+</button>
+<!-- Apartment Dropdown Menu (CLOSED BY DEFAULT) -->
+<div class="hidden absolute left-0 top-11 z-50 w-72 rounded-DEFAULT bg-surface-card-high p-2 shadow-[0_16px_36px_-6px_rgba(0,0,0,0.9),0_0_16px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.15)] flex flex-col gap-1 border border-card-border" id="apt-dropdown">
+<div class="text-[11px] font-bold text-text-muted uppercase tracking-wider px-3 py-1">Switch Property Ledger</div>
+<button class="apt-option flex items-center justify-between px-3 py-2 rounded-lg bg-surface-card text-left text-primary-container font-semibold transition-colors" data-apt="Sunnyvale Apt #402">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">apartment</span>
+<span>Sunnyvale Apt #402</span>
+</div>
+<span class="material-symbols-outlined text-[16px]">check</span>
+</button>
+<button class="apt-option flex items-center justify-between px-3 py-2 rounded-lg hover:bg-surface-card text-left text-text-secondary hover:text-text-primary transition-colors" data-apt="Mission Bay Loft #3B">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">roofing</span>
+<span>Mission Bay Loft #3B</span>
+</div>
+<span class="text-[11px] bg-surface-container-low px-2 py-0.5 rounded-full text-text-muted">Inactive</span>
+</button>
+<button class="apt-option flex items-center justify-between px-3 py-2 rounded-lg hover:bg-surface-card text-left text-text-secondary hover:text-text-primary transition-colors" data-apt="Goa Summer Villa">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">beach_access</span>
+<span>Goa Summer Villa</span>
+</div>
+<span class="text-[11px] bg-surface-container-low px-2 py-0.5 rounded-full text-text-muted">Archived</span>
+</button>
+</div>
+</div>
+<!-- Cycle Picker Pill -->
+<div class="relative">
+<button class="inline-flex items-center gap-1.5 bg-surface-card-high px-3 py-1.5 rounded-full shadow-sm cursor-pointer active:scale-95 transition-all select-none hover:bg-surface-card-highest border border-card-border" id="cycle-selector-btn" type="button">
+<span class="material-symbols-outlined text-[14px] text-primary-container">calendar_month</span>
+<span class="font-label-sm text-[11px] font-bold text-primary-container uppercase tracking-wider" id="cycle-name-label">OCT CYCLE</span>
+<span class="material-symbols-outlined text-[14px] text-primary-container transition-transform duration-300" id="cycle-chevron">expand_more</span>
+</button>
+<!-- Cycle Dropdown Menu (CLOSED BY DEFAULT) -->
+<div class="hidden absolute right-0 top-11 z-50 w-44 rounded-DEFAULT bg-surface-card-high p-1.5 shadow-[0_16px_32px_-6px_rgba(0,0,0,0.9),inset_0_1px_1px_rgba(255,255,255,0.12)] flex flex-col gap-1 border border-card-border" id="cycle-dropdown">
+<button class="cycle-option flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-surface-card text-primary-container text-[12px] font-bold" data-cycle="OCT CYCLE">
+<span class="uppercase">OCT 2024</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+</button>
+<button class="cycle-option flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-surface-card text-text-secondary hover:text-text-primary text-[12px] font-semibold transition-colors" data-cycle="SEP CYCLE">
+<span class="uppercase">SEP 2024</span>
+<span class="text-[10px] text-credit-mint">Settled</span>
+</button>
+<button class="cycle-option flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-surface-card text-text-secondary hover:text-text-primary text-[12px] font-semibold transition-colors" data-cycle="AUG CYCLE">
+<span class="uppercase">AUG 2024</span>
+<span class="text-[10px] text-credit-mint">Settled</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Shared Ledger Card (Hero) -->
+<section class="relative overflow-hidden rounded-DEFAULT bg-surface-card p-space-lg shadow-[0_16px_32px_-8px_rgba(0,0,0,0.8),0_4px_12px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.12)] border border-card-border">
+<div class="absolute -top-16 -right-16 w-44 h-44 rounded-full bg-accent-lime-glow blur-3xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-text-secondary">account_balance_wallet</span>
+<span class="font-label-md text-[12px] text-text-secondary uppercase tracking-widest font-semibold">Shared Ledger • October</span>
+</div>
+<div class="inline-flex items-center gap-1 bg-surface-card-highest px-2.5 py-0.5 rounded-full border border-card-border">
+<span class="material-symbols-outlined text-[13px] text-primary-container">group</span>
+<span class="font-label-sm text-[11px] font-bold text-primary-container">4 Flatmates</span>
+</div>
+</div>
+<div class="flex flex-col mt-0.5">
+<div class="flex items-baseline gap-1.5">
+<span class="font-display-hero text-[36px] font-extrabold text-text-primary tracking-tight">₹48,250</span>
+<span class="font-label-md text-[13px] text-text-secondary">total pool</span>
+</div>
+<p class="font-body-md text-[13px] text-text-secondary mt-0.5">Split proportionally among 4 residents</p>
+</div>
+<!-- Segmented Horizontal Distribution Progress Bar -->
+<div class="flex flex-col gap-2 pt-1">
+<div class="w-full h-3 rounded-full bg-surface-container-lowest overflow-hidden flex p-0.5 shadow-[inset_0_2px_4px_rgba(0,0,0,0.7)]">
+<div class="h-full rounded-l-full bg-primary-container shadow-[0_0_10px_rgba(190,242,38,0.5)] cursor-pointer hover:brightness-110 transition-all" id="bar-alex" style="width: 44.5%;" title="Alex Morgan: 44.5%"></div>
+<div class="h-full bg-secondary mx-[1px] cursor-pointer hover:brightness-110 transition-all" id="bar-rahul" style="width: 14.1%;" title="Rahul Sharma: 14.1%"></div>
+<div class="h-full bg-debt-coral mx-[1px] cursor-pointer hover:brightness-110 transition-all" id="bar-priya" style="width: 20.6%;" title="Priya Patel: 20.6%"></div>
+<div class="h-full rounded-r-full bg-secondary-container cursor-pointer hover:brightness-110 transition-all" id="bar-vikram" style="width: 20.8%;" title="Vikram Rao: 20.8%"></div>
+</div>
+<!-- Legend Grid -->
+<div class="grid grid-cols-2 gap-2 mt-1">
+<button class="legend-btn flex items-center gap-2 bg-surface-container-low px-2.5 py-1.5 rounded-full text-left transition-all active:scale-95 hover:bg-surface-card-high border border-white/5" data-member-target="0">
+<span class="w-2 h-2 rounded-full bg-primary-container shadow-[0_0_6px_#bef226]"></span>
+<span class="font-label-sm text-[12px] text-text-primary truncate font-medium">Alex (You)</span>
+<span class="font-label-sm text-[12px] text-primary-container ml-auto font-bold">44.5%</span>
+</button>
+<button class="legend-btn flex items-center gap-2 bg-surface-container-low px-2.5 py-1.5 rounded-full text-left transition-all active:scale-95 hover:bg-surface-card-high border border-white/5" data-member-target="1">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-[12px] text-text-primary truncate font-medium">Rahul</span>
+<span class="font-label-sm text-[12px] text-text-secondary ml-auto font-bold">14.1%</span>
+</button>
+<button class="legend-btn flex items-center gap-2 bg-surface-container-low px-2.5 py-1.5 rounded-full text-left transition-all active:scale-95 hover:bg-surface-card-high border border-white/5" data-member-target="2">
+<span class="w-2 h-2 rounded-full bg-debt-coral"></span>
+<span class="font-label-sm text-[12px] text-text-primary truncate font-medium">Priya</span>
+<span class="font-label-sm text-[12px] text-debt-coral ml-auto font-bold">20.6%</span>
+</button>
+<button class="legend-btn flex items-center gap-2 bg-surface-container-low px-2.5 py-1.5 rounded-full text-left transition-all active:scale-95 hover:bg-surface-card-high border border-white/5" data-member-target="3">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span class="font-label-sm text-[12px] text-text-primary truncate font-medium">Vikram</span>
+<span class="font-label-sm text-[12px] text-text-secondary ml-auto font-bold">20.8%</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Fairness Index Banner (Drawer starts collapsed) -->
+<section class="rounded-DEFAULT bg-surface-card p-3.5 border border-card-border shadow-[0_8px_20px_-4px_rgba(0,0,0,0.5)] cursor-pointer hover:border-card-border-active transition-all" id="fairness-card">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-credit-mint/15 text-credit-mint flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">balance</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="text-[13px] font-bold text-text-primary">Fairness Index: 98%</span>
+<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-credit-mint/20 text-credit-mint">Balanced</span>
+</div>
+<span class="text-[11px] text-text-secondary mt-0.5">Rent &amp; utilities auto-reconcile on Nov 1</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[18px] text-text-muted transition-transform duration-300" id="fairness-chevron">expand_more</span>
+</div>
+<div class="max-h-0 opacity-0 overflow-hidden transition-all duration-300 flex flex-col gap-2 pt-0" id="fairness-accordion">
+<div class="h-[1px] bg-card-border my-2"></div>
+<p class="text-[11px] text-text-secondary leading-relaxed">
+            Ledger variance is below 2.0%. Contributions are calculated strictly based on agreed bedroom area and utility usage ratios. No manual overrides detected this period.
+          </p>
+</div>
+</section>
+<!-- Section Header -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-[18px] font-bold text-text-primary">Spending Breakdown</span>
+<span class="font-label-sm text-[11px] text-text-secondary bg-surface-card px-2.5 py-0.5 rounded-full border border-card-border font-semibold">4 Members</span>
+</div>
+<button class="font-label-md text-[12px] font-bold text-primary-container tracking-wider hover:underline active:opacity-80 flex items-center gap-1" id="audit-history-btn">
+          AUDIT HISTORY
+          <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+<!-- Roommate Balance Breakdown Cards -->
+<div class="flex flex-col gap-space-sm" id="roommates-list">
+<!-- 1. Alex Morgan (You) -->
+<div class="member-card rounded-DEFAULT bg-surface-card p-space-md shadow-[0_12px_24px_-6px_rgba(0,0,0,0.65),inset_0_1px_1px_rgba(255,255,255,0.1)] border border-card-border flex flex-col gap-3 cursor-pointer transition-all active:scale-[0.99]" data-member-index="0">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-3 min-w-0">
+<div class="relative flex-shrink-0">
+<div class="w-11 h-11 rounded-full bg-surface-card-high overflow-hidden shadow-inner flex items-center justify-center ring-1 ring-white/10">
+<img class="w-full h-full object-cover" data-alt="Portrait photo of Alex" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9yPyqWGzcnacy48P2o6_FNGEvH49f_AZPSfZwcr6tUCyWHRa7rJmF3gebTtMnmFJAtIB9KT6cz3pPs-sX7ykGDaQQrgNhHIkTh7WsoYLRF7-q-yB-8cY4GtcK_d56laZg_oZDbrDrQtsSvHOlOOeE09EuNPTiEJrZHx9nDgMSIF2wxlGttiSh81hnKR3wjh_es2vOnbW-StC_uA3vfPbEisrmo19PpaR8MvaZtbg"/>
+</div>
+<span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-credit-mint border-2 border-surface-card shadow-[0_0_6px_#34d399]"></span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-[15px] font-bold text-text-primary truncate">Alex Morgan (You)</span>
+<span class="font-label-md text-[12px] text-text-secondary">Fair Share: ₹12,062</span>
+</div>
+</div>
+<div class="flex flex-col items-end flex-shrink-0">
+<div class="inline-flex items-center gap-1 bg-primary-container text-on-primary-container px-3 py-1 rounded-full shadow-[0_4px_12px_rgba(190,242,38,0.35),inset_0_1px_1px_rgba(255,255,255,0.7)]">
+<span class="material-symbols-outlined text-[16px] font-bold">arrow_downward</span>
+<span class="font-label-lg text-[13px] font-extrabold">+₹9,438</span>
+</div>
+<span class="font-label-sm text-[11px] text-credit-mint mt-1 font-semibold">Gets back</span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg px-3 py-2 flex items-center justify-between border border-card-border">
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] text-text-muted uppercase tracking-wider font-bold">Total Paid</span>
+<span class="font-currency-md text-[18px] text-text-primary font-bold">₹21,500</span>
+</div>
+<div class="w-[1px] h-6 bg-surface-container-highest"></div>
+<div class="flex flex-col items-end">
+<span class="font-label-sm text-[10px] text-text-muted uppercase tracking-wider font-bold">Calculated Share</span>
+<span class="font-currency-md text-[18px] text-text-secondary font-semibold">₹12,062</span>
+</div>
+</div>
+<!-- Expandable Drawer (Collapsed by default) -->
+<div class="card-details border-t border-card-border flex flex-col gap-1.5 text-[12px] pt-1.5">
+<div class="flex justify-between text-text-secondary"><span>Groceries (Nature Basket)</span><span class="text-text-primary font-semibold">₹8,500</span></div>
+<div class="flex justify-between text-text-secondary"><span>Gigabit Internet (Airtel)</span><span class="text-text-primary font-semibold">₹3,000</span></div>
+<div class="flex justify-between text-text-secondary"><span>Maintenance advance</span><span class="text-text-primary font-semibold">₹10,000</span></div>
+<div class="text-[11px] text-credit-mint pt-1 flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">verified</span>Overpaid by ₹9,438. Will be credited on Nov 1.</div>
+</div>
+</div>
+<!-- 2. Rahul Sharma -->
+<div class="member-card rounded-DEFAULT bg-surface-card p-space-md shadow-[0_12px_24px_-6px_rgba(0,0,0,0.65),inset_0_1px_1px_rgba(255,255,255,0.1)] border border-card-border flex flex-col gap-3 cursor-pointer transition-all active:scale-[0.99]" data-member-index="1">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-11 h-11 rounded-full bg-surface-card-high overflow-hidden shadow-inner flex items-center justify-center flex-shrink-0 ring-1 ring-white/10">
+<img class="w-full h-full object-cover" data-alt="Portrait headshot of Rahul" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCoCxxLXp7byQ8YJfvvIeIF5TcazFCQY36YCccEEa647wSsJd3ZfOOy6bIrxUNiq-rAJc279gJwfUHAxZp3sCG4oam4pHqXldLOBld13Nmt6oGeLmoxCdoXEv6UmOvLqRn7t8O9RoxCrN8KKu_m2SW0J1qu2edvq0ML1HlrmYG1uMsYj0qyzSyTJyJwF_PteCATaaMgLsvvjkpVjQeNBNeYNw2whMyWMSVTHhExSU"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-[15px] font-bold text-text-primary truncate">Rahul Sharma</span>
+<span class="font-label-md text-[12px] text-text-secondary">Fair Share: ₹12,062</span>
+</div>
+</div>
+<div class="flex flex-col items-end flex-shrink-0">
+<div class="inline-flex items-center gap-1 bg-debt-coral-bg text-debt-coral px-3 py-1 rounded-full shadow-[inset_0_1px_1px_rgba(255,122,108,0.2)]">
+<span class="material-symbols-outlined text-[16px] font-bold">arrow_upward</span>
+<span class="font-label-lg text-[13px] font-extrabold">-₹5,262</span>
+</div>
+<span class="font-label-sm text-[11px] text-debt-coral mt-1 font-semibold">Owes room</span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg px-3 py-2 flex items-center justify-between border border-card-border">
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] text-text-muted uppercase tracking-wider font-bold">Total Paid</span>
+<span class="font-currency-md text-[18px] text-text-primary font-bold">₹6,800</span>
+</div>
+<div class="w-[1px] h-6 bg-surface-container-highest"></div>
+<div class="flex flex-col items-end">
+<span class="font-label-sm text-[10px] text-text-muted uppercase tracking-wider font-bold">Calculated Share</span>
+<span class="font-currency-md text-[18px] text-text-secondary font-semibold">₹12,062</span>
+</div>
+</div>
+<!-- Expandable Drawer (Collapsed by default) -->
+<div class="card-details border-t border-card-border flex flex-col gap-1.5 text-[12px] pt-1.5">
+<div class="flex justify-between text-text-secondary"><span>Electricity Bill (BESCOM)</span><span class="text-text-primary font-semibold">₹4,200</span></div>
+<div class="flex justify-between text-text-secondary"><span>Water Cans</span><span class="text-text-primary font-semibold">₹2,600</span></div>
+<div class="text-[11px] text-debt-coral pt-1 flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">pending</span>UPI request pending approval (GPay / PhonePe).</div>
+</div>
+</div>
+<!-- 3. Priya Patel -->
+<div class="member-card rounded-DEFAULT bg-surface-card p-space-md shadow-[0_12px_24px_-6px_rgba(0,0,0,0.65),inset_0_1px_1px_rgba(255,255,255,0.1)] border border-card-border flex flex-col gap-3 cursor-pointer transition-all active:scale-[0.99]" data-member-index="2">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-11 h-11 rounded-full bg-surface-card-high overflow-hidden shadow-inner flex items-center justify-center flex-shrink-0 ring-1 ring-white/10">
+<img class="w-full h-full object-cover" data-alt="Portrait photograph of Priya" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdeZTtAWUTkKYv8iz1YYrx_uET6HA-Ry-z9gw-Q5FmSFqn_ReVvaDUQBk251Rd5qHDpM5kvzwXzW9IRhgI6iSHUetGt-rYHyb8fjcShbWPCUzo_8vzMVNZve25PyIoBwjHZ2HTftMeWy1lQToNrHwP1X2ZYfJNI3JYKHvH7mQ_cLFxrpOboIZjHV2CVsv9hlDyMNgCcG4juZ1c-tJCT7JygKjsuzW8JhuZxMCgyfE"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-[15px] font-bold text-text-primary truncate">Priya Patel</span>
+<span class="font-label-md text-[12px] text-text-secondary">Fair Share: ₹12,062</span>
+</div>
+</div>
+<div class="flex flex-col items-end flex-shrink-0">
+<div class="inline-flex items-center gap-1 bg-debt-coral-bg text-debt-coral px-3 py-1 rounded-full shadow-[inset_0_1px_1px_rgba(255,122,108,0.2)]">
+<span class="material-symbols-outlined text-[16px] font-bold">arrow_upward</span>
+<span class="font-label-lg text-[13px] font-extrabold">-₹2,112</span>
+</div>
+<span class="font-label-sm text-[11px] text-debt-coral mt-1 font-semibold">Owes room</span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg px-3 py-2 flex items-center justify-between border border-card-border">
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] text-text-muted uppercase tracking-wider font-bold">Total Paid</span>
+<span class="font-currency-md text-[18px] text-text-primary font-bold">₹9,950</span>
+</div>
+<div class="w-[1px] h-6 bg-surface-container-highest"></div>
+<div class="flex flex-col items-end">
+<span class="font-label-sm text-[10px] text-text-muted uppercase tracking-wider font-bold">Calculated Share</span>
+<span class="font-currency-md text-[18px] text-text-secondary font-semibold">₹12,062</span>
+</div>
+</div>
+<!-- Expandable Drawer (Collapsed by default) -->
+<div class="card-details border-t border-card-border flex flex-col gap-1.5 text-[12px] pt-1.5">
+<div class="flex justify-between text-text-secondary"><span>Kitchen Supplies (Blinkit)</span><span class="text-text-primary font-semibold">₹5,450</span></div>
+<div class="flex justify-between text-text-secondary"><span>Cleaning Detergents</span><span class="text-text-primary font-semibold">₹4,500</span></div>
+<div class="text-[11px] text-debt-coral pt-1 flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">schedule</span>Pending balance ₹2,112 queued for payment ping.</div>
+</div>
+</div>
+<!-- 4. Vikram Rao -->
+<div class="member-card rounded-DEFAULT bg-surface-card p-space-md shadow-[0_12px_24px_-6px_rgba(0,0,0,0.65),inset_0_1px_1px_rgba(255,255,255,0.1)] border border-card-border flex flex-col gap-3 cursor-pointer transition-all active:scale-[0.99]" data-member-index="3">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-11 h-11 rounded-full bg-surface-card-high overflow-hidden shadow-inner flex items-center justify-center flex-shrink-0 ring-1 ring-white/10">
+<img class="w-full h-full object-cover" data-alt="Portrait photography of Vikram" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCamxTmaP1X7wWMKwobNiaSfSoI0JxGvjubDIop0RJ0m3YSBOEN7RnFXskii3cFB7fuwRIeOmQKcVdBEVUO9nW3d2iihHudX17S9y8vvgtHFHjx4DVd7mvrAXxtX3RXOOmw64K1m7nhjLkcHBDzvr1ufxqisahd_FHRlyNL_3Hl3yBKP8W06nLAFabyqGH4cWVQzIzchTZ4AI3pQvL9dEU-Kwn_Gi4YDhTN5jYHlO8"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-[15px] font-bold text-text-primary truncate">Vikram Rao</span>
+<span class="font-label-md text-[12px] text-text-secondary">Fair Share: ₹12,062</span>
+</div>
+</div>
+<div class="flex flex-col items-end flex-shrink-0">
+<div class="inline-flex items-center gap-1 bg-debt-coral-bg text-debt-coral px-3 py-1 rounded-full shadow-[inset_0_1px_1px_rgba(255,122,108,0.2)]">
+<span class="material-symbols-outlined text-[16px] font-bold">arrow_upward</span>
+<span class="font-label-lg text-[13px] font-extrabold">-₹2,062</span>
+</div>
+<span class="font-label-sm text-[11px] text-debt-coral mt-1 font-semibold">Owes room</span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg px-3 py-2 flex items-center justify-between border border-card-border">
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] text-text-muted uppercase tracking-wider font-bold">Total Paid</span>
+<span class="font-currency-md text-[18px] text-text-primary font-bold">₹10,000</span>
+</div>
+<div class="w-[1px] h-6 bg-surface-container-highest"></div>
+<div class="flex flex-col items-end">
+<span class="font-label-sm text-[10px] text-text-muted uppercase tracking-wider font-bold">Calculated Share</span>
+<span class="font-currency-md text-[18px] text-text-secondary font-semibold">₹12,062</span>
+</div>
+</div>
+<!-- Expandable Drawer (Collapsed by default) -->
+<div class="card-details border-t border-card-border flex flex-col gap-1.5 text-[12px] pt-1.5">
+<div class="flex justify-between text-text-secondary"><span>Organic Fruit Basket</span><span class="text-text-primary font-semibold">₹3,000</span></div>
+<div class="flex justify-between text-text-secondary"><span>Cook Monthly Advance</span><span class="text-text-primary font-semibold">₹7,000</span></div>
+<div class="text-[11px] text-debt-coral pt-1 flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">send</span>Auto-sync ready for UPI request.</div>
+</div>
+</div>
+</div>
+<!-- Settlement CTA Trigger -->
+<div class="pt-2">
+<button class="w-full h-14 rounded-full bg-primary-container text-on-primary-container font-label-lg font-bold text-[15px] flex items-center justify-center gap-2 shadow-[0_12px_24px_-4px_rgba(190,242,38,0.38),0_4px_10px_rgba(0,0,0,0.6),inset_0_2px_2px_rgba(255,255,255,0.7),inset_0_-2px_4px_rgba(135,185,0,0.4)] active:scale-[0.97] transition-all cursor-pointer select-none" id="settlement-cta-btn">
+<span id="cta-text">Request October Settlements</span>
+<span class="material-symbols-outlined text-[20px] font-bold transition-transform duration-500" id="cta-icon">sync</span>
+</button>
+<p class="text-center font-label-sm text-[11px] text-text-muted mt-2 transition-colors" id="cta-subtext">Pings Rahul, Priya &amp; Vikram via UPI deep-link</p>
+</div>
+</div>
+</main>
+<!-- Fixed Bottom Navigation Chrome & Floating Sheet Container -->
+<div class="fixed bottom-0 inset-x-0 z-50 pointer-events-none pb-safe px-margin mb-3">
+<!-- Feedback Toast (HIDDEN BY DEFAULT) -->
+<div class="hidden max-w-sm mx-auto mb-3 bg-surface-card-high border border-primary-container/40 text-text-primary px-4 py-2.5 rounded-full shadow-[0_16px_36px_rgba(0,0,0,0.9),0_0_12px_rgba(190,242,38,0.3)] text-center text-[13px] font-semibold flex items-center justify-center gap-2 pointer-events-auto transition-all" id="action-toast">
+<span class="material-symbols-outlined text-primary-container text-[18px]">check_circle</span>
+<span id="toast-message">Action completed</span>
+</div>
+<!-- Floating Quick-Action Menu (HIDDEN BY DEFAULT) -->
+<div class="hidden max-w-[260px] mx-auto mb-3 bg-surface-card-high border border-card-border p-2 rounded-2xl shadow-[0_20px_40px_rgba(0,0,0,0.9),inset_0_1px_1px_rgba(255,255,255,0.15)] flex flex-col gap-1 pointer-events-auto transition-all" id="quick-menu">
+<button class="quick-btn flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] font-semibold text-text-primary hover:bg-surface-card transition-colors text-left" data-quick="split">
+<span class="material-symbols-outlined text-primary-container text-[18px]">receipt</span>
+<span>Quick Split Receipt</span>
+</button>
+<button class="quick-btn flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] font-semibold text-text-primary hover:bg-surface-card transition-colors text-left" data-quick="export">
+<span class="material-symbols-outlined text-credit-mint text-[18px]">download</span>
+<span>Export PDF Report</span>
+</button>
+<button class="quick-btn flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] font-semibold text-text-primary hover:bg-surface-card transition-colors text-left" data-quick="recalc">
+<span class="material-symbols-outlined text-debt-coral text-[18px]">refresh</span>
+<span>Recalculate Shares</span>
+</button>
+</div>
+<!-- Tab Bar -->
+<nav class="pointer-events-auto mx-auto max-w-md bg-surface-card/90 backdrop-blur-xl rounded-full shadow-[0_16px_32px_-8px_rgba(0,0,0,0.8),inset_0_1px_1px_rgba(255,255,255,0.12)] px-space-sm py-1.5 flex items-center justify-between border border-card-border">
+<a aria-current="page" class="tab-link flex flex-col items-center justify-center min-w-[52px] min-h-[44px] transition-all text-primary-container font-label-md active:scale-90" data-path="summary-and-balances" href="#">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-sm text-[10px] font-bold">Home</span>
+</a>
+<a class="tab-link flex flex-col items-center justify-center min-w-[52px] min-h-[44px] text-text-secondary transition-all hover:text-text-primary active:scale-90" data-path="expenses-feed" href="#">
+<span class="material-symbols-outlined text-[22px]">receipt_long</span>
+<span class="font-label-sm text-[10px]">Expenses</span>
+</a>
+<div class="flex items-center justify-center -my-2.5 px-1">
+<button aria-label="Quick Actions" class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shadow-[0_8px_18px_-2px_rgba(190,242,38,0.4),inset_0_2px_2px_rgba(255,255,255,0.7)] active:scale-90 transition-all cursor-pointer" id="center-plus-btn">
+<span class="material-symbols-outlined text-[28px] font-bold transition-transform duration-300" id="center-plus-icon">add</span>
+</button>
+</div>
+<a class="tab-link flex flex-col items-center justify-center min-w-[52px] min-h-[44px] text-text-secondary transition-all hover:text-text-primary active:scale-90" data-path="settle-up" href="#">
+<span class="material-symbols-outlined text-[22px]">handshake</span>
+<span class="font-label-sm text-[10px]">Settle</span>
+</a>
+<a class="tab-link flex flex-col items-center justify-center min-w-[52px] min-h-[44px] text-text-secondary transition-all hover:text-text-primary active:scale-90" data-path="profile-and-upi-settings" href="#">
+<span class="material-symbols-outlined text-[22px]">account_circle</span>
+<span class="font-label-sm text-[10px]">Profile</span>
+</a>
+</nav>
+</div>
+<!-- Interactive Logic -->
+<script>
+    (function() {
+      // Toast notification helper
+      let toastTimer = null;
+      function showToast(msg) {
+        const toast = document.getElementById('action-toast');
+        const toastMsg = document.getElementById('toast-message');
+        if (toast && toastMsg) {
+          toastMsg.textContent = msg;
+          toast.classList.remove('hidden');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            toast.classList.add('hidden');
+          }, 2400);
+        }
+      }
+
+      // Member Card Accordion Toggle
+      document.querySelectorAll('.member-card').forEach(card => {
+        card.addEventListener('click', function(e) {
+          const wasExpanded = this.classList.contains('is-expanded');
+          document.querySelectorAll('.member-card').forEach(c => c.classList.remove('is-expanded'));
+          if (!wasExpanded) {
+            this.classList.add('is-expanded');
+          }
+        });
+      });
+
+      // Legend Button Click links to Member Cards
+      document.querySelectorAll('.legend-btn').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          const targetIndex = this.getAttribute('data-member-target');
+          const cards = document.querySelectorAll('.member-card');
+          if (cards[targetIndex]) {
+            document.querySelectorAll('.member-card').forEach(c => c.classList.remove('is-expanded'));
+            cards[targetIndex].classList.add('is-expanded');
+            cards[targetIndex].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+      });
+
+      // Apartment Dropdown Toggle (CLOSED BY DEFAULT)
+      const aptBtn = document.getElementById('apt-selector-btn');
+      const aptDropdown = document.getElementById('apt-dropdown');
+      const aptChevron = document.getElementById('apt-chevron');
+      if (aptBtn && aptDropdown) {
+        aptBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          if (cycleDropdown) cycleDropdown.classList.add('hidden');
+          const isHidden = aptDropdown.classList.contains('hidden');
+          if (isHidden) {
+            aptDropdown.classList.remove('hidden');
+            if (aptChevron) aptChevron.classList.add('rotate-flip');
+          } else {
+            aptDropdown.classList.add('hidden');
+            if (aptChevron) aptChevron.classList.remove('rotate-flip');
+          }
+        });
+
+        document.querySelectorAll('.apt-option').forEach(opt => {
+          opt.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const aptName = this.getAttribute('data-apt');
+            const lbl = document.getElementById('apt-name-label');
+            if (lbl) lbl.textContent = aptName;
+            aptDropdown.classList.add('hidden');
+            if (aptChevron) aptChevron.classList.remove('rotate-flip');
+            showToast('Switched ledger to ' + aptName);
+          });
+        });
+      }
+
+      // Cycle Dropdown Toggle (CLOSED BY DEFAULT)
+      const cycleBtn = document.getElementById('cycle-selector-btn');
+      const cycleDropdown = document.getElementById('cycle-dropdown');
+      const cycleChevron = document.getElementById('cycle-chevron');
+      if (cycleBtn && cycleDropdown) {
+        cycleBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          if (aptDropdown) aptDropdown.classList.add('hidden');
+          const isHidden = cycleDropdown.classList.contains('hidden');
+          if (isHidden) {
+            cycleDropdown.classList.remove('hidden');
+            if (cycleChevron) cycleChevron.classList.add('rotate-flip');
+          } else {
+            cycleDropdown.classList.add('hidden');
+            if (cycleChevron) cycleChevron.classList.remove('rotate-flip');
+          }
+        });
+
+        document.querySelectorAll('.cycle-option').forEach(opt => {
+          opt.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const cycle = this.getAttribute('data-cycle');
+            const lbl = document.getElementById('cycle-name-label');
+            if (lbl) lbl.textContent = cycle;
+            cycleDropdown.classList.add('hidden');
+            if (cycleChevron) cycleChevron.classList.remove('rotate-flip');
+            showToast('Active billing period: ' + cycle);
+          });
+        });
+      }
+
+      // Fairness Banner Accordion Toggle
+      const fairnessCard = document.getElementById('fairness-card');
+      const fairnessAccordion = document.getElementById('fairness-accordion');
+      const fairnessChevron = document.getElementById('fairness-chevron');
+      if (fairnessCard && fairnessAccordion) {
+        fairnessCard.addEventListener('click', function() {
+          const isOpen = fairnessAccordion.style.maxHeight && fairnessAccordion.style.maxHeight !== '0px';
+          if (isOpen) {
+            fairnessAccordion.style.maxHeight = '0px';
+            fairnessAccordion.style.opacity = '0';
+            if (fairnessChevron) fairnessChevron.classList.remove('rotate-flip');
+          } else {
+            fairnessAccordion.style.maxHeight = '140px';
+            fairnessAccordion.style.opacity = '1';
+            if (fairnessChevron) fairnessChevron.classList.add('rotate-flip');
+          }
+        });
+      }
+
+      // Request October Settlements Button
+      const cta = document.getElementById('settlement-cta-btn');
+      if (cta) {
+        let dispatched = false;
+        cta.addEventListener('click', function() {
+          if (dispatched) return;
+          dispatched = true;
+          const text = document.getElementById('cta-text');
+          const icon = document.getElementById('cta-icon');
+          const sub = document.getElementById('cta-subtext');
+
+          if (text) text.textContent = 'Dispatching UPI Deep-Links...';
+          if (icon) icon.classList.add('animate-spin');
+          if (sub) sub.textContent = 'Connecting with NPCI unified payment handles...';
+
+          setTimeout(() => {
+            if (icon) {
+              icon.classList.remove('animate-spin');
+              icon.textContent = 'check';
+            }
+            if (text) text.textContent = '✓ Settlement Pings Sent!';
+            if (sub) {
+              sub.textContent = 'Pings Rahul, Priya & Vikram via UPI deep-link';
+              sub.classList.remove('text-text-muted');
+              sub.classList.add('text-credit-mint');
+            }
+            showToast('Deep-link payment requests sent to 3 members!');
+
+            setTimeout(() => {
+              dispatched = false;
+              if (text) text.textContent = 'Request October Settlements';
+              if (icon) icon.textContent = 'sync';
+              if (sub) {
+                sub.classList.remove('text-credit-mint');
+                sub.classList.add('text-text-muted');
+              }
+            }, 4500);
+          }, 1100);
+        });
+      }
+
+      // Audit History Link
+      const auditBtn = document.getElementById('audit-history-btn');
+      if (auditBtn) {
+        auditBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          showToast('Opening ledger audit log (48 transactions)...');
+        });
+      }
+
+      // Notification Button
+      const notifBtn = document.getElementById('notif-btn');
+      if (notifBtn) {
+        notifBtn.addEventListener('click', function() {
+          showToast('No new notifications for Sunnyvale Apt #402');
+        });
+      }
+
+      // Center Quick Actions Button (CLOSED BY DEFAULT)
+      const plusBtn = document.getElementById('center-plus-btn');
+      const plusIcon = document.getElementById('center-plus-icon');
+      const quickMenu = document.getElementById('quick-menu');
+      if (plusBtn && quickMenu) {
+        plusBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          const isHidden = quickMenu.classList.contains('hidden');
+          if (isHidden) {
+            quickMenu.classList.remove('hidden');
+            if (plusIcon) plusIcon.style.transform = 'rotate(45deg)';
+          } else {
+            quickMenu.classList.add('hidden');
+            if (plusIcon) plusIcon.style.transform = 'rotate(0deg)';
+          }
+        });
+
+        document.querySelectorAll('.quick-btn').forEach(btn => {
+          btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const act = this.getAttribute('data-quick');
+            quickMenu.classList.add('hidden');
+            if (plusIcon) plusIcon.style.transform = 'rotate(0deg)';
+            if (act === 'split') showToast('Opened OCR Receipt Splitter');
+            if (act === 'export') showToast('Generating October Statement PDF...');
+            if (act === 'recalc') showToast('Recalculated fair shares with 0 variance.');
+          });
+        });
+      }
+
+      // Global backdrop click to close dropdowns & menus
+      document.addEventListener('click', function() {
+        if (aptDropdown) {
+          aptDropdown.classList.add('hidden');
+          if (aptChevron) aptChevron.classList.remove('rotate-flip');
+        }
+        if (cycleDropdown) {
+          cycleDropdown.classList.add('hidden');
+          if (cycleChevron) cycleChevron.classList.remove('rotate-flip');
+        }
+        if (quickMenu) {
+          quickMenu.classList.add('hidden');
+          if (plusIcon) plusIcon.style.transform = 'rotate(0deg)';
+        }
+      });
+
+      // Bottom Navigation Tabs
+      document.querySelectorAll('.tab-link').forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          document.querySelectorAll('.tab-link').forEach(l => {
+            l.classList.remove('text-primary-container', 'font-bold');
+            l.classList.add('text-text-secondary');
+            const ic = l.querySelector('.material-symbols-outlined');
+            if (ic) ic.style.fontVariationSettings = "'FILL' 0";
+          });
+          this.classList.add('text-primary-container', 'font-bold');
+          this.classList.remove('text-text-secondary');
+          const activeIcon = this.querySelector('.material-symbols-outlined');
+          if (activeIcon) activeIcon.style.fontVariationSettings = "'FILL' 1";
+          showToast('Switched to: ' + this.querySelector('span:last-child').textContent.trim());
+        });
+      });
+    })();
+  </script>
+</body></html>
