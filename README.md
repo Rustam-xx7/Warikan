@@ -1,113 +1,173 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# 💸 WariKan
 
-# Getting Started
+**Replace the flat's expense notebook. Add bills as they happen, and see who owes whom.**
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+*Warikan* (割り勘) is Japanese for splitting the bill.
 
-## Step 1: Start Metro
+![React Native](https://img.shields.io/badge/React%20Native-0.89-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)
+![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20iOS-lightgrey)
+![Status](https://img.shields.io/badge/Status-UI%20prototype-orange)
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+> 🚧 **Work in progress.** The screens and navigation are built, but the app runs on sample data. It does not yet calculate real balances or save anything.
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+## 📖 Why I'm building this
 
-```sh
-# Using npm
-npm start
+In my flat we write every expense in a notebook. After 15–20 days we add it all up, work out who paid how much, and split the total equally. It takes time, and entries are easy to miss or miscalculate.
 
-# OR using Yarn
-yarn start
+WariKan is a personal project to do this on the phone:
+
+1. Create a room for the flat and add flatmates.
+2. Add each expense when it happens: what, how much and who paid.
+3. At the end of the cycle, see each person's balance.
+4. Settle up with as few payments as needed, over UPI.
+
+## 🧮 How the split works
+
+This is the rule the app is meant to follow.
+
+```
+fair share = total expenses ÷ number of flatmates
+balance    = amount paid − fair share
 ```
 
-## Step 2: Build and run your app
+A positive balance means you get money back. A negative balance means you owe.
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+**Example:** four flatmates spend ₹6,000 in a cycle, so each share is ₹1,500.
 
-### Android
+| Flatmate | Paid | Balance |
+|---|---|---|
+| A | ₹3,000 | +₹1,500 |
+| B | ₹1,800 | +₹300 |
+| C | ₹1,200 | −₹300 |
+| D | ₹0 | −₹1,500 |
 
-```sh
-# Using npm
+Two payments settle everything: **D pays A ₹1,500** and **C pays B ₹300**.
+
+## 📱 Design
+
+These are the design mockups (made with Google Stitch), not screenshots of the running app. Names and figures are samples.
+
+| Home | Add expense | Summary | Settle up |
+|---|---|---|---|
+| <img src="stitch_warikan_ui/6._home_dashboard_dark_animated/screen.png" width="200" alt="Home mockup"> | <img src="stitch_warikan_ui/7._add_expense_dark_animated/screen.png" width="200" alt="Add expense mockup"> | <img src="stitch_warikan_ui/10._summary_balances_dark_animated_1/screen.png" width="200" alt="Summary mockup"> | <img src="stitch_warikan_ui/11._settle_up_dark_animated/screen.png" width="200" alt="Settle up mockup"> |
+
+## ✨ Current status
+
+### Working in the prototype
+- 15 screens with animated transitions and Android back handling
+- Dark and light themes
+- Adding and deleting expenses, choosing the payer and who shares the bill
+- Adding and removing flatmates, and creating rooms
+- Sharing the room invite through the phone's share sheet
+- Marking the sample settlements as paid or received
+
+All changes are lost when the app restarts.
+
+### Shown in the UI but not functional yet
+- Login and joining a room
+- Balances, totals and settlements (fixed sample values that don't change with new expenses)
+- Room-size and custom splits (every new expense is split equally)
+- UPI payment and QR codes
+- Reminders, notifications and biometric lock
+
+## 🛠️ Tech stack
+
+| Area | Choice |
+|---|---|
+| Framework | React Native 0.89.1, React 19.3 |
+| Language | TypeScript |
+| State | React Context (in memory) |
+| Navigation | Custom stack navigator |
+| Animations | React Native `Animated` API |
+| Safe areas | `react-native-safe-area-context` |
+| Testing and quality | Jest, ESLint, Prettier |
+| Design | Google Stitch |
+| Backend | None yet |
+
+## 📂 Project structure
+
+```
+Warikan/
+├── App.tsx                 # Providers and navigator
+├── src/
+│   ├── components/         # UI kit, icons, animations, bottom dock
+│   ├── screens/            # 15 app screens
+│   ├── navigation/         # AppNavigator
+│   ├── state/              # AppContext (app data and actions)
+│   ├── data/               # Sample data
+│   ├── theme/              # Colors, typography, dark/light mode
+│   ├── types/              # Member, Room, Expense, Settlement
+│   └── utils/              # Currency and text helpers
+├── android/  ios/          # Native projects
+├── stitch_warikan_ui/      # Design mockups and design systems
+└── walkthrough.md          # Build notes
+```
+
+## 🚀 Getting started
+
+### Prerequisites
+- Node.js **22.11 or newer**
+- The [React Native environment](https://reactnative.dev/docs/set-up-your-environment) for your platform
+- Android Studio for Android, or Xcode on macOS for iOS
+
+### Install
+
+```bash
+git clone https://github.com/Rustam-xx7/Warikan.git
+cd Warikan
+npm install
+```
+
+### Run
+
+Start Metro:
+
+```bash
+npm start
+```
+
+Then, in a second terminal:
+
+```bash
+# Android (emulator running or phone connected with USB debugging)
 npm run android
 
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-New apps use Swift Package Manager (SPM) for iOS dependencies. `init` sets this up for you, so you do not need CocoaPods or `pod install`.
-
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
-```
-
-When you add or remove a native library, the next iOS build picks up the change. To refresh the Swift Package Manager setup by hand, run:
-
-```sh
-npx react-native spm update
-```
-
-If `init` printed a warning that the Swift Package Manager setup failed, run this command in the project folder, then try again:
-
-```sh
-npx react-native spm add --deintegrate
-```
-
-#### Using CocoaPods instead
-
-To create a new app with CocoaPods, add `--skip-spm` to the `init` command:
-
-```sh
-npx @react-native-community/cli@latest init MyApp --skip-spm
-```
-
-To switch an existing app from Swift Package Manager to CocoaPods, run:
-
-```sh
-npx react-native spm deinit
+# iOS (macOS only; install pods first)
 bundle install
-cd ios && bundle exec pod install
+cd ios && bundle exec pod install && cd ..
+npm run ios
 ```
 
-With CocoaPods, run `bundle exec pod install` again each time you update your native dependencies. For more information, see the [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+### Checks
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+```bash
+npx tsc --noEmit   # type check
+npm run lint       # lint
+npm test           # tests
+```
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## 🗺️ Roadmap
 
-## Step 3: Modify your app
+**Version 1: replace the notebook**
+- [ ] Start with an empty room instead of sample data
+- [ ] Calculate balances from real expenses
+- [ ] Generate the shortest practical list of payments
+- [ ] Save data on the phone
+- [ ] Start and close 15–20 day cycles, keeping history
 
-Now that you have successfully run the app, let's make changes!
+**Version 2: share it with the flat**
+- [ ] Login and a cloud backend
+- [ ] Sync between flatmates' phones
+- [ ] Join a room with an invite code
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+**Later**
+- [ ] UPI payment links and QR codes
+- [ ] Reminders
+- [ ] Export a cycle summary to share in the flat group
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+## 👤 Author
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+**Rustam** · [@Rustam-xx7](https://github.com/Rustam-xx7)
 
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+A personal project, built for my own flat.
